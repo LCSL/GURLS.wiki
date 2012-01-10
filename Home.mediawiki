@@ -7,5 +7,3 @@ GURLS - (Grand Unified Regularized Least Squares) is a MATLAB software package f
 * Handle massive datasets.
 * Great modularity, each method can be used independently.
 * Wide range of optimization routine
-
-[User_Manual]
