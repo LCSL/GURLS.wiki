@@ -26,11 +26,17 @@ We want to run the training on a dataset {Xtr,ytr} and the test on a different d
 
 ====Linear classifier, primal case, leave one out cv====
  name = 'ExampleExperiment';
+
  opt = defopt(name);
+
  opt.seq = {'paramsel:loocvprimal','rls:primal','pred:primal','perf:precrec','perf:macroavg'};
+
  opt.process{1} = [2,2,0,0,0];
+
  opt.process{2} = [3,3,2,2,2];
+
  gurls (Xtr, ytr, opt,1)
+
  gurls (Xte, yte, opt,2)
 
 
