@@ -32,7 +32,9 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 3. Install Boost's libraries date_time and serialization
 
 `	$ sudo apt-get install libboost-serialization1.40.0 
+
 	libboost-serialization1.40-dev 
+
 	libboost-date-time1.40.0 libboost-date-time1.40-dev`
 
 4. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
