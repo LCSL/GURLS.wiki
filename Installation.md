@@ -32,9 +32,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 3. Install Boost's libraries date_time and serialization
 
 `	$ sudo apt-get install libboost-serialization1.40.0 
-
 	libboost-serialization1.40-dev 
-
 	libboost-date-time1.40.0 libboost-date-time1.40-dev`
 
 4. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
@@ -43,13 +41,15 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 
 5. Create a build directory (e.g. "build") for GURLS++
 
-`	$ cd $GURLS_ROOT
-	$ mkdir build`
+`	$ cd $GURLS_ROOT`
+
+`	$ mkdir build`
 
 6. Run cmake into the build directory
 
-`	$ cd build
-	$ ccmake ..`
+`	$ cd build`
+
+`	$ ccmake ..`
 
   The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++.
   See the section **Configuring GURLS++** below for more information on these variables and how to set them to appropriate values.
