@@ -1,8 +1,5 @@
 GURLS is distributed under the BSD license. This means that it is free for 
-both academic and commercial use. 
-
-If you are going to use GURLS in your scientific work, please cite the toolbox, 
-the main website and the paper
+both academic and commercial use. If you are going to use GURLS in your scientific work, please cite the toolbox, the main website and the paper:
 
  Tacchetti, A., P. Mallapragada, M. Santoro, and L. Rosasco
  _GURLS: a Toolbox for Large Scale Multiclass Learning,_
