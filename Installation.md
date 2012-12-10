@@ -3,7 +3,7 @@ GURLS is a pure Matlab library and has no specific dependencies on external libr
 Once the compressed archive has been downloaded on your machine, 
 you need to save it in the desired PACKAGE\_ROOT.
 Then open MATLAB and execute:
-run('PACKAGE_ROOT/gurls/utils/gurls_install.m');
+`run('PACKAGE_ROOT/gurls/utils/gurls_install.m')`;
 This will add all the important directories to your path. 
 Run savepath if you want the installation to be permanent.
 
