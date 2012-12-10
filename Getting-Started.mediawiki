@@ -1,8 +1,9 @@
-= Download =
+==Getting Started==
+===Download===
 Download the source from the Git repository http://github.com/CBCL/GURLS
 
-= Installation=
-== Installing GURLS ==
+===Installation===
+====Installing GURLS====
 GURLS is a pure Matlab library and has no specific dependencies on external libraries, made exception for the stats toolbox.
 Once the compressed archive has been downloaded on your machine, 
 you need to save it in the desired `PACKAGE_ROOT`.
