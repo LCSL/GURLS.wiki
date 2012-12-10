@@ -1,4 +1,8 @@
-# Installing GURLS
+# Download
+Download the source from the Git repository http://github.com/CBCL/GURLS
+
+# Installation
+## Installing GURLS
 GURLS is a pure Matlab library and has no specific dependencies on external libraries, made exception for the stats toolbox.
 Once the compressed archive has been downloaded on your machine, 
 you need to save it in the desired `PACKAGE_ROOT`.
@@ -10,11 +14,11 @@ This will add all the important directories to your path.
 Run savepath if you want the installation to be permanent.
 
 
-# Installing GURLS++
+## Installing GURLS++
 
 In the following we assume the the source code of GURLS++ is located at `$GURLS_ROOT`.
 
-## Installing GURLS++ on Linux
+### Installing GURLS++ on Linux
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 10.04). For other distributions, the same packages must be installed with the distribution-specific method.
 1. Install the cmake build system (www.cmake.org/)
 
@@ -61,7 +65,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 
 `	$ make install`
 
-## Installing GURLS++ on Windows
+### Installing GURLS++ on Windows
 
 Below we describe how to build and install GURLS++ on Windows with Visual Studio (tested with VS Express 2010 on Windows 7 and with VS Express 2008 on Windows Vista).
 
@@ -82,7 +86,7 @@ Below we describe how to build and install GURLS++ on Windows with Visual Studio
 6. Build GURLS++ by opening and building the solution under Visual Studio.
 7. Install GURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
 
-## Configuring GURLS++
+### Configuring GURLS++
 
 The configuration step is carried out using CMake.
 
