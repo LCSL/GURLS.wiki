@@ -3,6 +3,7 @@ GURLS is a pure Matlab library and has no specific dependencies on external libr
 Once the compressed archive has been downloaded on your machine, 
 you need to save it in the desired `PACKAGE_ROOT`.
 Then open MATLAB and execute:
+
 `>> run('PACKAGE_ROOT/gurls/utils/gurls_install.m');`
 
 This will add all the important directories to your path. 
@@ -16,31 +17,46 @@ In the following we assume the the source code of GURLS++ is located at `$GURLS_
 ## Installing GURLS++ on Linux
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 10.04). For other distributions, the same packages must be installed with the distribution-specific method.
 1. Install the cmake build system (www.cmake.org/)
+
 `	$ sudo apt-get install cmake`
+
 2. Install your favourite Blas/Lapack implementation.
   Currently we support:
 * ATLAS: http://math-atlas.sourceforge.net;
 * AMD's ACML: http://developer.amd.com/libraries/acml;
 * Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
 * Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
+
 `	$ sudo apt-get install libblas-dev libblas3gf liblapack3gf`
+
 3. Install Boost's libraries date_time and serialization
+
 `	$ sudo apt-get install libboost-serialization1.40.0 
 	libboost-serialization1.40-dev 
 	libboost-date-time1.40.0 libboost-date-time1.40-dev`
+
 4. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
+
 `	$ sudo apt-get install gfortran`
+
 5. Create a build directory (e.g. "build") for GURLS++
+
 `	$ cd $GURLS_ROOT
 	$ mkdir build`
+
 6. Run cmake into the build directory
+
 `	$ cd build
 	$ ccmake ..`
+
   The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++.
   See the section **Configuring GURLS++** below for more information on these variables and how to set them to appropriate values.
 7. Start GURLS++ building
+
 `	$ make`
+
 8. Install GURLS++ to the path defined at configuration time
+
 `	$ make install`
 
 ## Installing GURLS++ on Windows
