@@ -1,9 +1,9 @@
 GURLS is the Grand Unified Regularized Least Squares.
 
 ==Description==
-GURLS - (Grand Unified Regularized Least Squares) is a MATLAB software package for training multiclass classifiers based on the Regularized Least Squares (RLS) loss function. 
+GURLS - (Grand Unified Regularized Least Squares) is a toolbox for supervised learning, based on the regularized least squares algorithm. GURLS key features are:
 
 * Automatic parameter selection.
-* Handle massive datasets.
-* Great modularity, each method can be used independently.
-* Wide range of optimization routine
+* Ability to handle massive datasets.
+* Modularity, with possibility to use each method independently.
+* Wide range of optimization routines
