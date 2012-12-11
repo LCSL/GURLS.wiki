@@ -1,1 +1,1 @@
-![GURLS design](www.dropbox.com home gurls jlmr mloss figs gurls.pdf)
+![GURLS design](https://www.dropbox.com/home/GURLS_JLMR_MLOSS/figs/GURLS.pdf)
