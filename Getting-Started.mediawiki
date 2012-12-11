@@ -99,7 +99,7 @@ Depending on the choice you make, CMake will try to find the libraries in standa
 Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
 * <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in GURLS are stored in binary (rather than text) files, saving storage space and time.
 * <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding GURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
-* </code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
+* <code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
 5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
 6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit.
 
@@ -153,6 +153,6 @@ finally we predict the labels for the test set and asses prediction accuracy
 GURLS is distributed under the BSD license. This means that it is free for 
 both academic and commercial use. If you are going to use GURLS in your scientific work, please cite the toolbox, the main website and the paper:
 
- Tacchetti, A., P. Mallapragada, M. Santoro, and L. Rosasco
- _GURLS: a Toolbox for Large Scale Multiclass Learning,_
- presented at  Workshop: "Big Learning: Algorithms, Systems, and Tools for Learning at Scale" at NIPS 2011, December 16-17 2011, Sierra Nevada, Spain.
+:: Tacchetti, A., P. Mallapragada, M. Santoro, and L. Rosasco
+:: _GURLS: a Toolbox for Large Scale Multiclass Learning,_
+:: presented at  Workshop: "Big Learning: Algorithms, Systems, and Tools for Learning at Scale" at NIPS 2011, December 16-17 2011, Sierra Nevada, Spain.
