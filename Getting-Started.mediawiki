@@ -25,7 +25,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 `	$ sudo apt-get install cmake`
 
 2. Install your favourite Blas/Lapack implementation.
-  Currently we support:
+Currently we support:
 * ATLAS: http://math-atlas.sourceforge.net;
 * AMD's ACML: http://developer.amd.com/libraries/acml;
 * Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
