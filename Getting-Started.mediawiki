@@ -46,7 +46,6 @@ Currently we support:
 5. Create a build directory (e.g. "build") for GURLS++
 
  $ cd $GURLS_ROOT
-
  $ mkdir build
 
 6. Run cmake into the build directory
@@ -94,15 +93,15 @@ Using the command-line interface you will be presented with a textual menu, wher
 2. Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables, such as the location of required libraries.
 3. If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
-  * `BLAS_LAPACK_IMPLEMENTATION`. Allows user to specify an implementation of the Blas/Lapack routines.
-    Available choices are: `ACML`, `ATLAS`, `MKL`, `NETLIB` (under linux).
-    Depending on the choice you make, CMake will try to find the libraries in standard locations in the system.
-    Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
- * `USE_BINARY_ARCHIVES`. If set to ON, all data structures in GURLS are stored in binary (rather than text) files, saving storage space and time.
- * `BUILD_DEMO and BUILD_TEST`. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding GURLS++. If so,  the directory for `BUILD_TEST` has to coincide with the directory that will be used to perform tests
- * `CMAKE_INSTALL_PREFIX`. This is the path where the library will be installed to.
-5. Once all variables have been set, press `[c]` again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
-6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press `[g]`. CMake will generate the files and exit.
+* <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines.
+Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux).
+Depending on the choice you make, CMake will try to find the libraries in standard locations in the system.
+Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
+* <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in GURLS are stored in binary (rather than text) files, saving storage space and time.
+* <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding GURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
+* </code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
+5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
+6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit.
 
 After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above.
 
@@ -115,40 +114,40 @@ Below we describe the demo in details.
 
 We first have to load the training data
 
-`>> load('data/quickanddirty_traindata;') `
+ >> load('data/quickanddirty_traindata;')
 
 and train the classifier
 
-`>> [opt] = gurls_train(Xtr,ytr);`
+ >> [opt] = gurls_train(Xtr,ytr);
 
 now we load the test data
 
-`>> load('data/quickanddirty_testdata');`
+ >> load('data/quickanddirty_testdata');
 
 then we predict the labels for the test set and asses prediction accuracy
 
-`>> [yhat,acc] = gurls_test(Xte,yte,opt);`
+ >> [yhat,acc] = gurls_test(Xte,yte,opt);
 
 ===Hello World in GURLS++===
 Have a look, and run helloworld.cpp in the 'demo' subdirectory.
 Below we describe the salient parts of demo in details.
 First we have to load the training data
 
-`     Xtr = readFile<T>("../data/Xtr.txt");
-     ytr = readFile<T>("../data/ytr_onecolumn.txt");`
+ Xtr = readFile<T>("../data/Xtr.txt");
+ ytr = readFile<T>("../data/ytr_onecolumn.txt");
 
 and  the test data
 
-`     Xte = readFile<T>("../data/Xte.txt");
-     yte = readFile<T>("../data/yte_onecolumn.txt");`
+ Xte = readFile<T>("../data/Xte.txt");
+ yte = readFile<T>("../data/yte_onecolumn.txt");
 
 then we train the classifer
 
-`     GurlsOptionsList* opt = gurls_train(*Xtr, *ytr);`
+ GurlsOptionsList* opt = gurls_train(*Xtr, *ytr);
 
 finally we predict the labels for the test set and asses prediction accuracy
 
-`     gurls_test(*Xte, *yte, *opt);` 
+ gurls_test(*Xte, *yte, *opt);
 
 ==License==
 GURLS is distributed under the BSD license. This means that it is free for 
