@@ -10,7 +10,7 @@ GURLS and GURLS++ are designed to deal with data sets that, once loaded, can ful
 ===Design===
 GURLS (GURLS++) basically consists of a set of tasks, each one belonging to a predeﬁned category, and of a method (a class in the C++ implementation) called GURLS Core that is responsible for processing an ordered sequence of tasks called pipeline. An additional ”options structure”, often refered to as OPT, is used to store all conﬁguration parameters needed to customize the tasks behaviour. Tasks receive conﬁguration parameters from the options structure in read-only mode and, after terminating, their results are appended to the structure by the GURLS Core in order to make them available to the subsequent tasks. This allows the user to easily skip the execution of some tasks in a pipeline, by simply inserting the desired results directly into the options structure. All tasks belonging to the same category can be interchanged with each other, so that the user can easily choose how each task shall be carried out. 
 
-[[https://www.dropbox.com/s/ni5aomgy8nexa6u/GURLS.pdf|GURLS Design]]
+[https://www.dropbox.com/s/6293ksowr8e782z/experiments.png][https://www.dropbox.com/s/ni5aomgy8nexa6u/GURLS.pdf|GURLS Design]
 
 ===Usage===
 The '''gurls''' command accepts exaclty four arguments:
