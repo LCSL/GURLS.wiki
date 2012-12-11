@@ -1,1 +1,0 @@
-![GURLS design](https://www.dropbox.com/s/ni5aomgy8nexa6u/GURLS.pdf)
