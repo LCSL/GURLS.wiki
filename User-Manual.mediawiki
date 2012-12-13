@@ -30,9 +30,9 @@ The three main fields in the options' structure are:
 The gurls command executes an ordered sequence of tasks, the 'pipeline', specified in the field <code>seq</code> of the options' structure as
   {'<CATEGORY1>:<TASK1>';'<CATEGORY2>:<TASK2>';...}
 These tasks can be combined in order to build different train-test pipelines.
-
-==Examples==
 The most popular learning pipelines are outlined in the following.
+==Examples==
+
 
 ===Linear classifier, primal case, leave one out cv===
 We want to run the training on a dataset {Xtr,ytr} and the test on a different dataset {Xte,yte}. We are interested in the precision-recall performance measure as well as the average classification accuracy. In order to train a linear classifier using a leave one out cross-validation approach, we just need the following lines of code: 
@@ -50,7 +50,6 @@ The meaning of the above code fragment is the following:
 * For the training data: calculate the regularization parameter &lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, 
 solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
 * For the test data set, load the used &lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two aforementioned performance measures and save them.
-
 Note that the field \texttt{opt.name} is implicitly specified by the \texttt{defopt} function which assigns to it its only input argument.
 Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned. 
 
