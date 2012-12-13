@@ -20,8 +20,7 @@ In the following we assume the the source code of GURLS++ is located at `$GURLS_
 
 ====Installing GURLS++ on Linux====
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 10.04). For other distributions, the same packages must be installed with the distribution-specific method.
-# Install the cmake build system (www.cmake.org/)<br/>
- $ sudo apt-get install cmake
+# Install the cmake build system (www.cmake.org/)<br/> $ sudo apt-get install cmake
 # Install your favourite Blas/Lapack implementation. Currently we support:
 ## ATLAS: http://math-atlas.sourceforge.net;
 ## AMD's ACML: http://developer.amd.com/libraries/acml;
