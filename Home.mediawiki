@@ -12,8 +12,5 @@ gorithm and is tailored to deal in particular with multi-category/multi-label pr
 package comprises useful routines to perform automatic parameter selection and can handle 
 computations with very large matrices by means of both memory-mapped storage and dis- 
 tributed task execution. 
-Gurls is distributed under the simpliﬁed BSD license. Source code, and binaries can be 
-downloaded from https://github.com/CBCL/GURLS. 
-The present document describes both the API design and the usage of the Gurls library 
-for machine learning researchers.
+Gurls is distributed under the simpliﬁed BSD license. 
 
