@@ -7,7 +7,7 @@ Gurls (Gurls++) basically consists of a set of tasks, each one belonging to a pr
 
 [/CBCL/GURLS/blob/master/images/GURLS-design.pdf Figure: Gurls Design]
 
-===Usage===
+==Usage==
 The '''gurls''' command accepts exaclty four arguments:
 * The data point, stored in a NxD matrix.
 * The data encoded labels stored (for One-Vs-All) in a NxT matrix.
@@ -27,10 +27,10 @@ The three main fields in the options' structure are:
 ** 3 = Load from file
 ** 4 = Explicitly delete
 
-===Examples===
+==Examples==
 We want to run the training on a dataset {Xtr,ytr} and the test on a different dataset {Xte,yte}. We are interested in the precision-recall performance measure as well as the average classification accuracy. Here is how to do it.
 
-====Linear classifier, primal case, leave one out cv====
+===Linear classifier, primal case, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'paramsel:loocvprimal','rls:primal','pred:primal','perf:precrec','perf:macroavg'};
@@ -44,7 +44,7 @@ This would read somewhat like:
 * For the training data: calculate &lambda; using loocv and save the result, solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
 * For the test data set, load the used &lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two aforementioned performance measures and save them.
 
-====Linear classifier, primal case, hold-out cv====
+===Linear classifier, primal case, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'split:ho','paramsel:hoprimal','rls:primal','pred:primal','perf:macroavg','perf:precrec'};
@@ -53,7 +53,7 @@ This would read somewhat like:
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-====Linear classifier, dual case, leave one out cv====
+===Linear classifier, dual case, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'kernel:linear', 'paramsel:loocvdual', 'rls:dual', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -62,7 +62,7 @@ This would read somewhat like:
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-====Linear classifier, dual case, hold-out cv====
+===Linear classifier, dual case, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'split:ho', 'kernel:linear', 'paramsel:hodual', 'rls:dual', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -71,7 +71,7 @@ This would read somewhat like:
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-====Gaussian Kernel, dual case, leave one out cv====
+===Gaussian Kernel, dual case, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -80,7 +80,7 @@ This would read somewhat like:
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-====Gaussian Kernel, dual case, hold-out cv====
+===Gaussian Kernel, dual case, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'split:ho', 'paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
