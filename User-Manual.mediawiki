@@ -45,12 +45,11 @@ We want to run the training on a dataset {Xtr,ytr} and the test on a different d
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-
 The meaning of the above code fragment is the following: 
 * For the training data: calculate the regularization parameter &lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
 * For the test data set, load the used &lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two aforementioned performance measures and save them.
-Note that the field \texttt{opt.name} is implicitly specified by the \texttt{defopt} function which assigns to it its only input argument.
-Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned. 
+Note that the field <code>opt.name</code> is implicitly specified by the <code>defopt</code> function which assigns to it its only input argument.
+Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly assigned. 
 
 ===Linear classifier, primal case, hold-out cv===
  name = 'ExampleExperiment';
@@ -70,6 +69,21 @@ Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned.
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
+===Linear regression, primal case, hold-out cv===
+ name = ’ExampleExperiment’; 
+ opt = defopt(name); 
+ opt.seq = {’paramsel:hoprimal’,’rls:primal’,’pred:primal’,’perf:rmse’}; 
+ opt.process{1} = [2,2,0,0]; 
+ opt.process{2} = [3,3,2,2]; 
+ opt.hoperf = @perf_rmse; 
+ gurls(Xtr, ytr, opt,1) 
+ gurls(Xte, yte, opt,2) 
+
+Here Gurls is used for regression. Note that the objective function is explicitly set to @perf_rmse, 
+i.e. root mean square error, whereas in the ﬁrst example opt.hoperf is set to its default 
+@perf_macroavg which evaluates the average classiﬁcation accuracy per class. The same 
+code can be used for multiple output regression. 
+
 ===Linear classifier, dual case, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
@@ -79,7 +93,7 @@ Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned.
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-===Gaussian Kernel, dual case, leave one out cv===
+===Gaussian Kernel, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -87,12 +101,27 @@ Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned.
  opt.process{2} = [3,3,3,2,2,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
+Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
+category <code>paramsel</code>. Once the value for kernel parameter σ has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
 
-===Gaussian Kernel, dual case, hold-out cv===
- name = 'ExampleExperiment';
- opt = defopt(name);
- opt.seq = {'split:ho', 'paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
- opt.process{1} = [2,2,2,2,0,0,0,0];
- opt.process{2} = [3,3,3,3,2,2,2,2];
- gurls (Xtr, ytr, opt,1)
- gurls (Xte, yte, opt,2)
+===Stocastic gradient descent===
+ name = ’ExampleExperiment’; 
+ opt = defopt(name); 
+ opt.seq = {’paramsel:calibratesgd’,’rls:pegasos’,’pred:primal’,’perf:macroavg’}; 
+ opt.process{1} = [2,2,0,0]; 
+ opt.process{2} = [3,3,2,2]; 
+ gurls(Xtr, ytr, opt,1) 
+ gurls(Xte, yte, opt,2) 
+Here the optimization is carried out using a stochastic gradient descent algorithm, namely 
+Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
+
+=== Random features RLS, hold-out cv===
+ name = ’ExampleExperiment’; 
+ opt = defopt(name); 
+ opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeat 
+ opt.process{1} = [2,2,2,2,0,0]; 
+ opt.process{2} = [3,3,3,3,2,2]; 
+ gurls(Xtr, ytr, opt,1) 
+ gurls(Xte, yte, opt,2) 
+Computes a classiﬁer for the primal formulation of RLS using the Random Features approach 
+proposed by Rahimi and Recht (2007). In this approach the primal formulation is used in a new space built through random projections of the input data. 
