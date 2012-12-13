@@ -51,14 +51,17 @@ The meaning of the above code fragment is the following:
 Note that the field <code>opt.name</code> is implicitly specified by the <code>defopt</code> function which assigns to it its only input argument.
 Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly assigned. 
 
-===Linear classifier, primal case, hold-out cv===
+===Normalized data, linear classifier, primal case, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
+ [Xtr] = norm_zscore(Xtr, ytr, opt); 
+ [Xte] = norm_testzscore(Xte, yte, opt); 
  opt.seq = {'split:ho','paramsel:hoprimal','rls:primal','pred:primal','perf:macroavg','perf:precrec'};
  opt.process{1} = [2,2,2,0,0,0];
  opt.process{2} = [3,3,3,2,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
+Here the training set is ﬁrst normalized and the column-wise means and covariances are saved to ﬁle. Then the test data are normalized according to the stats computed with the training set.
 
 ===Linear classifier, dual case, leave one out cv===
  name = 'ExampleExperiment';
@@ -116,3 +119,38 @@ Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
  gurls(Xte, yte, opt,2) 
 Computes a classiﬁer for the primal formulation of RLS using the Random Features approach 
 proposed by Rahimi and Recht (2007). In this approach the primal formulation is used in a new space built through random projections of the input data. 
+
+==Results visualization==
+You can visualize the results of one or more Gurls pipelines using the <code>summary_*<code> functions. 
+Below we show the usage of these set of functions for two sets of experiments (i.e. Gurls 
+pipelines) each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
+ nRuns = {5,5}; 
+ filestr = {’hoprimal’; ’hodual’}; 
+ for i = 1:nRuns{1}; 
+   opt = defopt(filestr{1} ’_’ num2str(i)]; 
+   opt.seq = {’paramsel:loocvprimal’,’rls:primal’,’pred:primal’,’perf:macroavg’,’perf:precrec’}; 
+   opt.process{1} = [2,2,0,0,0]; 
+   opt.process{2} = [3,3,2,2,2]; 
+   gurls(Xtr, ytr, opt,1) 
+   gurls(Xte, yte, opt,2) 
+ end 
+
+ for i = 1:nRuns{2}; 
+   opt = defopt(filestr{2} ’_’ num2str(i)]; 
+   opt.seq = {’kernel:linear’, ’paramsel:loocvdual’,’rls:dual’, ’pred:dual’, ’perf:macroavg’, ’perf:precrec’}; 
+   opt.process{1} = [2,2,2,0,0,0]; 
+   opt.process{2} = [3,3,3,2,2,2]; 
+   gurls(Xtr, ytr, opt,1) 
+   gurls(Xte, yte, opt,2) 
+ end 
+In order to visualize the results we have to specify in fields which ﬁelds of opt are to be 
+displayed (as many plots as the elements of ﬁelds will be generated) 
+ >> fields = {’perf.ap’,’perf.acc’}; 
+we can generate "per-class" plots with the following command: 
+ >> summary_plot(filestr,fields,nRuns) 
+and “global” plots with: 
+ >> summary_overall_plot(filestr,fields,nRuns) 
+this generates “global” table: 
+ >> summary_table(filestr, fields, nRuns) 
+This plots times taken by each step of the pipeline for performance reference: 
+ >> plot_times(filestr,nRuns)
