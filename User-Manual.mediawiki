@@ -47,8 +47,7 @@ We want to run the training on a dataset {Xtr,ytr} and the test on a different d
 
 
 The meaning of the above code fragment is the following: 
-* For the training data: calculate the regularization parameter &lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, 
-solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
+* For the training data: calculate the regularization parameter &lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
 * For the test data set, load the used &lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two aforementioned performance measures and save them.
 Note that the field \texttt{opt.name} is implicitly specified by the \texttt{defopt} function which assigns to it its only input argument.
 Fields \texttt{opt.seq} and \texttt{opt.process} have to be explicitly assigned. 
