@@ -1,19 +1,23 @@
-GURLS is the Grand Unified Regularized Least Squares.
+Gurls is a Least Squares-Based Library for State-of-the-Art Supervised Learning
 
 ==Description==
-GURLS - (Grand Unified Regularized Least Squares) is a toolbox for supervised learning, based on the regularized least squares algorithm. GURLS key features are:
 
-* Automatic parameter selection.
-* Ability to handle massive datasets.
-* Modularity, with possibility to use each method independently.
-* Wide range of optimization routines
-
-The GURLS toolbox includes the following libraries: GURLS, GURLS++ , bGURLS and bGURLS++. 
-GURLS and bGURLS are developed in MATLAB. 
-GURLS++ and bGURLS++ are their C++ counterparts, sharing the same design, with some improvements made possible by the power of a lower level language such as C++ that usually makes them signiﬁcantly faster than the MATLAB versions. 
-GURLS and GURLS++ are designed to deal with data sets that, once loaded, can fully reside in RAM without any memory mapping techniques (small data). bGURLS and bGURLS++ deal with all the other data sets (big data). 
+Gurls – which stands for Grand Uniﬁed Regularized Least Squares – is a software library for re- 
+gression and (multiclass) classiﬁcation based on the Regularized Least Squares (RLS) loss func- 
+tion. The library comprises four main modules. Gurls and bGurls – both implemented in 
+Matlab – are aimed at solving learning problems with small/medium and large-scale datasets 
+respectively. Gurls++ and bGurls++ are their C++ counterparts. 
+The library takes advantage of some favorable properties of regularized least squares al- 
+gorithm and is tailored to deal in particular with multi-category/multi-label problems. The 
+package comprises useful routines to perform automatic parameter selection and can handle 
+computations with very large matrices by means of both memory-mapped storage and dis- 
+tributed task execution. 
+Gurls is distributed under the simpliﬁed BSD license. Source code, and binaries can be 
+downloaded from https://github.com/CBCL/GURLS. 
+The present document describes both the API design and the usage of the Gurls library 
+for machine learning researchers.
 
 ==Design==
-GURLS (GURLS++) basically consists of a set of tasks, each one belonging to a predeﬁned category, and of a method (a class in the C++ implementation) called GURLS Core that is responsible for processing an ordered sequence of tasks called pipeline. An additional ”options structure”, often refered to as OPT, is used to store all conﬁguration parameters needed to customize the tasks behaviour. Tasks receive conﬁguration parameters from the options structure in read-only mode and, after terminating, their results are appended to the structure by the GURLS Core in order to make them available to the subsequent tasks. This allows the user to easily skip the execution of some tasks in a pipeline, by simply inserting the desired results directly into the options structure. All tasks belonging to the same category can be interchanged with each other, so that the user can easily choose how each task shall be carried out. 
+Gurls (Gurls++) basically consists of a set of tasks, each one belonging to a predeﬁned category, and of a method (a class in the C++ implementation) called Gurls Core that is responsible for processing an ordered sequence of tasks called pipeline. An additional ”options structure”, often refered to as OPT, is used to store all conﬁguration parameters needed to customize the tasks behaviour. Tasks receive conﬁguration parameters from the options structure in read-only mode and, after terminating, their results are appended to the structure by the Gurls Core in order to make them available to the subsequent tasks. This allows the user to easily skip the execution of some tasks in a pipeline, by simply inserting the desired results directly into the options structure. All tasks belonging to the same category can be interchanged with each other, so that the user can easily choose how each task shall be carried out. 
 
-[/CBCL/GURLS/blob/master/images/GURLS-design.pdf Figure: GURLS Design]
+[/CBCL/GURLS/blob/master/images/GURLS-design.pdf Figure: Gurls Design]
