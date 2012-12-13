@@ -40,6 +40,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
  $ cd build
  $ ccmake ..
 The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section **Configuring GURLS++** below for more information on these variables and how to set them to appropriate values.
+
 7. Start GURLS++ building
  $ make
 8. Install GURLS++ to the path defined at configuration time
