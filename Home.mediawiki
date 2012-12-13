@@ -2,15 +2,8 @@ Gurls is a Least Squares-Based Library for State-of-the-Art Supervised Learning
 
 ==Description==
 
-Gurls – which stands for Grand Uniﬁed Regularized Least Squares – is a software library for re- 
-gression and (multiclass) classiﬁcation based on the Regularized Least Squares (RLS) loss func- 
-tion. The library comprises four main modules. Gurls and bGurls – both implemented in 
-Matlab – are aimed at solving learning problems with small/medium and large-scale datasets 
-respectively. Gurls++ and bGurls++ are their C++ counterparts. 
-The library takes advantage of some favorable properties of regularized least squares al- 
-gorithm and is tailored to deal in particular with multi-category/multi-label problems. The 
-package comprises useful routines to perform automatic parameter selection and can handle 
-computations with very large matrices by means of both memory-mapped storage and dis- 
-tributed task execution. 
+Gurls – which stands for Grand Uniﬁed Regularized Least Squares – is a software library for regression and (multiclass) classiﬁcation based on the Regularized Least Squares (RLS) loss function. 
+The library comprises four main modules. Gurls and bGurls – both implemented in Matlab – are aimed at solving learning problems with small/medium and large-scale datasets respectively. Gurls++ and bGurls++ are their C++ counterparts. 
+Gurls takes advantage of some favorable properties of regularized least squares algorithm and is tailored to deal in particular with multi-category/multi-label problems. The library comprises useful routines to perform automatic parameter selection and can handle computations with very large matrices by means of both memory-mapped storage and distributed task execution. 
 Gurls is distributed under the simpliﬁed BSD license. 
 
