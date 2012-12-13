@@ -22,10 +22,10 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 1. Install the cmake build system (www.cmake.org/)
  $ sudo apt-get install cmake
 2. Install your favourite Blas/Lapack implementation. Currently we support:
-** ATLAS: http://math-atlas.sourceforge.net;
-** AMD's ACML: http://developer.amd.com/libraries/acml;
-** Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
-** Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
+* ATLAS: http://math-atlas.sourceforge.net;
+* AMD's ACML: http://developer.amd.com/libraries/acml;
+* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
+* Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
  $ sudo apt-get install libblas-dev libblas3gf liblapack3gf
 3. Install Boost's libraries date_time and serialization
  $ sudo apt-get install libboost-serialization1.40.0 
@@ -51,10 +51,11 @@ The last command will show the CMake interface, which must be used to set the va
 Below we describe how to build and install GURLS++ on Windows with Visual Studio (tested with VS Express 2010 on Windows 7 and with VS Express 2008 on Windows Vista).
 
 1. Install the CMake build system downloading the installer from http://cmake.org/cmake/resources/software.html.
+
 2. Install your favourite Blas/Lapack implementation. Currently we support:
-** ATLAS: http://math-atlas.sourceforge.net;
-** AMD's ACML: http://developer.amd.com/libraries/acml;
-** Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl.
+* ATLAS: http://math-atlas.sourceforge.net;
+* AMD's ACML: http://developer.amd.com/libraries/acml;
+* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl.
   Under Windows ACML is probably the easiest choice, since they provide the library binaries for free.
 
 3. Install Boost's date_time and serialization libraries following the instructions on Boost's website: http://www.boost.org/doc/libs/1_50_0/more/getting_started/windows.html.
