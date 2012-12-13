@@ -84,15 +84,6 @@ i.e. root mean square error, whereas in the ﬁrst example opt.hoperf is set to 
 @perf_macroavg which evaluates the average classiﬁcation accuracy per class. The same 
 code can be used for multiple output regression. 
 
-===Linear classifier, dual case, hold-out cv===
- name = 'ExampleExperiment';
- opt = defopt(name);
- opt.seq = {'split:ho', 'kernel:linear', 'paramsel:hodual', 'rls:dual', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
- opt.process{1} = [2,2,2,2,0,0,0];
- opt.process{2} = [3,3,3,3,2,2,2];
- gurls (Xtr, ytr, opt,1)
- gurls (Xte, yte, opt,2)
-
 ===Gaussian Kernel, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
@@ -115,7 +106,7 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
 Here the optimization is carried out using a stochastic gradient descent algorithm, namely 
 Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
 
-=== Random features RLS, hold-out cv===
+===Random features RLS, hold-out cv===
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeat 
