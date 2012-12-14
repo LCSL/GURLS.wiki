@@ -112,7 +112,7 @@ Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
 ===Random features RLS, hold-out cv===
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
- opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeat 
+ opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeats'} 
  opt.process{1} = [2,2,2,2,0,0]; 
  opt.process{2} = [3,3,3,3,2,2]; 
  gurls(Xtr, ytr, opt,1) 
