@@ -39,7 +39,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 6. Run cmake into the build directory
  $ cd build
  $ ccmake ..
-The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section **Configuring GURLS++** below for more information on these variables and how to set them to appropriate values.
+The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section <a href="#wiki-Configuring_GURLS">Configuring GURLS++</a> below for more information on these variables and how to set them to appropriate values.
 
 7. Start GURLS++ building
  $ make
@@ -65,7 +65,7 @@ Below we describe how to build and install GURLS++ on Windows with Visual Studio
 5. Run the CMake GUI.
 You will have to set the source directory to the root directory holding GURLS++ source code, and the build directory to the directory created at the previous step.
 After pressing the configure button, you have to set the values of some variables used for building and installing GURLS++.
-See the section **Configuring GURLS++** below for more information on these variables and how to set them to appropriate values.
+See the section <a href="#wiki-Configuring_GURLS">Configuring GURLS++</a> below for more information on these variables and how to set them to appropriate values.
 After having configured the build options, press the generate button to create the solution file.
 
 6. Build GURLS++ by opening and building the solution under Visual Studio.
