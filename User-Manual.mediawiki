@@ -87,7 +87,7 @@ i.e. root mean square error, whereas in the ﬁrst example opt.hoperf is set to 
 @perf_macroavg which evaluates the average classiﬁcation accuracy per class. The same 
 code can be used for multiple output regression. 
 
-===Gaussian Kernel, leave one out cv===
+===Gaussian Kernel classifier, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -98,7 +98,7 @@ code can be used for multiple output regression.
 Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
 category <code>paramsel</code>. Once the value for kernel parameter σ has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
 
-===Gaussian Kernel, hold-out cv===
+===Gaussian kernel classifier, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'split:ho','paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
@@ -107,7 +107,7 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-===Stocastic gradient descent===
+===Linear classifier via stocastic gradient descent===
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’paramsel:calibratesgd’,’rls:pegasos’,’pred:primal’,’perf:macroavg’}; 
@@ -118,7 +118,7 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
 Here the optimization is carried out using a stochastic gradient descent algorithm, namely 
 Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
 
-===Random features RLS, hold-out cv===
+===Random features RLS classifier, hold-out cv===
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeats', ’pred:randfeats', 'perf:macroavg'} 
@@ -149,7 +149,7 @@ and where the sequence of instructionsis defined
  *process2 << GURLS::computeNsave << GURLS::computeNsave;
  process->addOpt("two", process2);
 with the desired task pipeline and instructions sequence. For example, for the case 
-<a href="#wiki-Gaussian_classifier,hold-out_cv">Gaussian classifier, hold-out cv</a>
+<a href="#wiki-Gaussian_kernel_classifier,hold-out_cv">Gaussian kernel classifier, hold-out cv</a>
 the code for defining the task pipeline must be
  *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf";
  *seq<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest";
