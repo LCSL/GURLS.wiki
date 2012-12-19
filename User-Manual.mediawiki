@@ -149,7 +149,7 @@ and where the sequence of instructionsis defined
  *process2 << GURLS::computeNsave << GURLS::computeNsave;
  process->addOpt("two", process2);
 with the desired task pipeline and instructions sequence. For example, for the case 
-<a href="#wiki-Gaussian_kernel_classifier,hold-out_cv">Gaussian kernel classifier, hold-out cv</a>
+<a href="#wiki-Gaussian_kernel_classifier,hold-out_cv">Gaussian kernel classifier,_hold-out cv</a>
 the code for defining the task pipeline must be
  *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf";
  *seq<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest";
