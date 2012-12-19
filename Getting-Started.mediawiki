@@ -174,10 +174,14 @@ After having configured the build options, press the generate button to create t
 The configuration step is carried out using CMake.
 Using the command-line interface you will be presented with a textual menu, where you can change the values of some variables and configure the building settings accordingly.
 
-# At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
-# Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables, such as the location of required libraries.
-# If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
-# In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
+
+1. At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
+
+2. Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables, such as the location of required libraries.
+
+3. If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
+
+4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
 ** <code>GURLS_ROOT</code>. Directory containing GURLS++ code.
 ** <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
 ** <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in bGURLS are stored in binary (rather than text) files, saving storage space and time.
