@@ -117,8 +117,8 @@ Below we describe how to build and install bGURLS++ on Ubuntu (tested on Ubuntu 
 * AMD's ACML: http://developer.amd.com/libraries/acml;
 * Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
 * Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
- $ sudo apt-get install libblas-dev libblas3gf liblapack-dev liblapack3gf
 
+ $ sudo apt-get install libblas-dev libblas3gf liblapack-dev liblapack3gf
 3. Install Boost's libraries date_time and serialization
  $ sudo apt-get install libboost-serialization1.46.0 
  libboost-serialization1.46-dev 
