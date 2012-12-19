@@ -98,6 +98,15 @@ code can be used for multiple output regression.
 Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
 category <code>paramsel</code>. Once the value for kernel parameter σ has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
 
+===Gaussian Kernel, hold-out cv===
+ name = 'ExampleExperiment';
+ opt = defopt(name);
+ opt.seq = {'split:ho','paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
+ opt.process{1} = [2,2,2,2,0,0,0,0];
+ opt.process{2} = [3,3,3,3,2,2,2,2];
+ gurls (Xtr, ytr, opt,1)
+ gurls (Xte, yte, opt,2)
+
 ===Stocastic gradient descent===
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
