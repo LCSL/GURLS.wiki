@@ -7,3 +7,6 @@ The library comprises four main modules. Gurls and bGurls – both implemented i
 Gurls takes advantage of some favorable properties of regularized least squares algorithm and is tailored to deal in particular with multi-category/multi-label problems. The library comprises useful routines to perform automatic parameter selection and can handle computations with very large matrices by means of both memory-mapped storage and distributed task execution. 
 Gurls is distributed under the simpliﬁed BSD license. 
 
+[[User-Manual| User manual]]
+
+[[Getting-Started| Getting Started]]
