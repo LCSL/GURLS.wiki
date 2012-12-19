@@ -122,7 +122,36 @@ proposed by Rahimi and Recht (2007). In this approach the primal formulation is 
 
 ==GURLS++ Usage==
 As both GURLS and GURLS++ are similarly designed, we refere to the section <a href="#wiki-GURLS_Usage">GURLS Usage</a> and here we describe what changes in the C++ implementation.
+In C++ the counterpart of the gurls function is the <code>GURLS</code> class, with its only method <code>run</code>,
+whereas function defopt has its equivalent in the class <code>GurlsOptionsList</code>. In the ’demo’
+directory you will find GURLSloocvprimal.cpp, which implements exactly the first example
+described in the Section <a href="#wiki-Linear_classifier,_primal_case,_leave_one_out_cv">Linear classifier, primal case, leave one out cv</a>.
 
+In order to obtain other pipelines, you simply have to change the code fragment where the pipeline is defined
+pipeline
+ *seq << "paramsel:loocvprimal" << "optimizer:rlsprimal";
+ *seq<< "pred:primal" << "perf:macroavg" << "perf:precrec";
+and where the sequence of instructionsis defined
+ *process1 << GURLS::computeNsave << GURLS::computeNsave;
+ *process1 << GURLS::ignore << GURLS::ignore << GURLS::ignore;
+ process->addOpt("one", process1);
+
+ *process2 << GURLS::load << GURLS::load << GURLS::computeNsave;
+ *process2 << GURLS::computeNsave << GURLS::computeNsave;
+ process->addOpt("two", process2);
+with the desired task pipeline and instructions sequence. For example, for the case ’Gaussian
+Kernel, dual case, hold-out cv’ the code for defining the task pipeline must be
+ *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf";
+ *seq<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest";
+ *seq <<"perf:macroavg";
+the code fragment specifying the sequence of instructions for the training process must be
+ *process1 << GURLS::computeNsave << GURLS::computeNsave;
+ *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::ignore;
+ *process1 << GURLS::ignore << GURLS::ignore;
+and the code fragment specifying the sequence of instructions for the testing process must be
+ *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load;
+ *process2 << GURLS:: computeNsave << GURLS:: computeNsave;
+ *process2 << GURLS:: computeNsave;
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
 Below we show the usage of these set of functions for two sets of experiments each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
