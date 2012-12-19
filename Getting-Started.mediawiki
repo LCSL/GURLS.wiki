@@ -118,6 +118,7 @@ Below we describe how to build and install bGURLS++ on Ubuntu (tested on Ubuntu 
 * Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
 * Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
  $ sudo apt-get install libblas-dev libblas3gf liblapack-dev liblapack3gf
+
 3. Install Boost's libraries date_time and serialization
  $ sudo apt-get install libboost-serialization1.46.0 
  libboost-serialization1.46-dev 
@@ -182,11 +183,11 @@ Using the command-line interface you will be presented with a textual menu, wher
 3. If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
 
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
-** <code>GURLS_ROOT</code>. Directory containing GURLS++ code.
-** <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
-** <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in bGURLS are stored in binary (rather than text) files, saving storage space and time.
-** <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding bGURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
-** <code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
+* <code>GURLS_ROOT</code>. Directory containing GURLS++ code.
+* <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
+* <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in bGURLS are stored in binary (rather than text) files, saving storage space and time.
+* <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding bGURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
+* <code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
 5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
 
 6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit.
