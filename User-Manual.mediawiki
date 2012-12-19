@@ -139,8 +139,9 @@ and where the sequence of instructionsis defined
  *process2 << GURLS::load << GURLS::load << GURLS::computeNsave;
  *process2 << GURLS::computeNsave << GURLS::computeNsave;
  process->addOpt("two", process2);
-with the desired task pipeline and instructions sequence. For example, for the case ’Gaussian
-Kernel, dual case, hold-out cv’ the code for defining the task pipeline must be
+with the desired task pipeline and instructions sequence. For example, for the case 
+<a href="#wiki-Gaussian_classifier,hold-out_cv">Gaussian classifier, hold-out cv</a>
+the code for defining the task pipeline must be
  *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf";
  *seq<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest";
  *seq <<"perf:macroavg";
