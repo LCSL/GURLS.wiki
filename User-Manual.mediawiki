@@ -3,7 +3,7 @@ GURLS is the Grand Unified Regularized Least Squares.
 =User Manual=
 
 ==Design==
-Gurls (Gurls++) basically consists of a set of tasks, each one belonging to a predeﬁned category, and of a method (a class in the C++ implementation) called Gurls Core that is responsible for processing an ordered sequence of tasks called pipeline. An additional ”options structure”, often referred to as OPT, is used to store all conﬁguration parameters needed to customize the tasks behaviour. Tasks receive conﬁguration parameters from the options structure in read-only mode and, after terminating, their results are appended to the structure by the Gurls Core in order to make them available to the subsequent tasks. This allows the user to easily skip the execution of some tasks in a pipeline, by simply inserting the desired results directly into the options structure. All tasks belonging to the same category can be interchanged with each other, so that the user can easily choose how each task shall be carried out. 
+GURLS (GURLS++) basically consists of a set of tasks, each one belonging to a predeﬁned category, and of a method (a class in the C++ implementation) called GURLS Core that is responsible for processing an ordered sequence of tasks called pipeline. An additional ”options structure”, often referred to as OPT, is used to store all conﬁguration parameters needed to customize the tasks behaviour. Tasks receive conﬁguration parameters from the options structure in read-only mode and, after terminating, their results are appended to the structure by the GURLS Core in order to make them available to the subsequent tasks. This allows the user to easily skip the execution of some tasks in a pipeline, by simply inserting the desired results directly into the options structure. All tasks belonging to the same category can be interchanged with each other, so that the user can easily choose how each task shall be carried out. 
 
 [[https://github.com/CBCL/GURLS/raw/master/images/GURLS-design.png|center|frame|alt=Gurls Design]] 
 
@@ -82,7 +82,7 @@ Here the training set is ﬁrst normalized and the column-wise means and covaria
  gurls(Xtr, ytr, opt,1) 
  gurls(Xte, yte, opt,2) 
 
-Here Gurls is used for regression. Note that the objective function is explicitly set to @perf_rmse, 
+Here GURLS is used for regression. Note that the objective function is explicitly set to @perf_rmse, 
 i.e. root mean square error, whereas in the ﬁrst example opt.hoperf is set to its default 
 @perf_macroavg which evaluates the average classiﬁcation accuracy per class. The same 
 code can be used for multiple output regression. 
@@ -122,7 +122,7 @@ proposed by Rahimi and Recht (2007). In this approach the primal formulation is 
 
 ==Results visualization==
 You can visualize the results of one or more Gurls pipelines using the <code>summary_*</code> functions. 
-Below we show the usage of these set of functions for two sets of experiments (i.e. Gurls 
+Below we show the usage of these set of functions for two sets of experiments (i.e. GURLS 
 pipelines) each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
  nRuns = {5,5}; 
  filestr = {’hoprimal’; ’hodual’}; 
