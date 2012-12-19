@@ -121,9 +121,8 @@ Computes a classiﬁer for the primal formulation of RLS using the Random Featur
 proposed by Rahimi and Recht (2007). In this approach the primal formulation is used in a new space built through random projections of the input data. 
 
 ==Results visualization==
-You can visualize the results of one or more Gurls pipelines using the <code>summary_*</code> functions. 
-Below we show the usage of these set of functions for two sets of experiments (i.e. GURLS 
-pipelines) each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
+You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
+Below we show the usage of these set of functions for two sets of experiments each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
  nRuns = {5,5}; 
  filestr = {’hoprimal’; ’hodual’}; 
  for i = 1:nRuns{1}; 
