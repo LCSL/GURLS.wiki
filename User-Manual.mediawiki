@@ -7,7 +7,7 @@ GURLS (GURLS++) basically consists of a set of tasks, each one belonging to a pr
 
 [[https://github.com/CBCL/GURLS/raw/master/images/GURLS-design.png|center|frame|alt=Gurls Design]] 
 
-==Usage==
+==GURLS Usage==
 The '''gurls''' command accepts exaclty four arguments:
 * The data point, stored in a NxD matrix.
 * The data encoded labels stored (for One-Vs-All) in a NxT matrix.
@@ -119,6 +119,9 @@ Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
  gurls(Xte, yte, opt,2) 
 Computes a classiﬁer for the primal formulation of RLS using the Random Features approach 
 proposed by Rahimi and Recht (2007). In this approach the primal formulation is used in a new space built through random projections of the input data. 
+
+==GURLS++ Usage==
+As both GURLS and GURLS++ are similarly designed, we refere to the section <a href="#wiki-GURLS_Usage">GURLS Usage</a> and here we describe what changes in the C++ implementation.
 
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
