@@ -123,12 +123,15 @@ Below we describe how to build and install bGURLS++ on Ubuntu (tested on Ubuntu 
  $ sudo apt-get install libboost-serialization1.46.0 
  libboost-serialization1.46-dev 
  libboost-date-time1.46.0 libboost-date-time1.46-dev
+
 4. Install an MPI implementation (e.g. OpenMPI)
 $ sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc
+
 5. Build libNetCDF C and C++ libraries
 Download "The netCDF C library and utilities" and "The netCDF legacy and netCDF-4 C++ libraries"
 from the official netCDF website (http://www.unidata.ucar.edu/downloads/netcdf/index.jsp) and build them.
 Building bGURLS++ using the libNetCDF packages provided by Ubuntu generates compiler errors.
+
 6. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
  $ sudo apt-get install gfortran
 7. Create a build directory (e.g. "build") for bGURLS++
