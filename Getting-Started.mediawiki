@@ -158,17 +158,25 @@ Below we describe how to build and install bGURLS++ on Windows with Visual Studi
 
 3. Install Boost's date_time and serialization libraries following the instructions on Boost's website: http://www.boost.org/doc/libs/1_50_0/more/getting_started/windows.html.
 
-4. Create a build directory (e.g. $BGURLS_ROOT/build) for bGURLS++.
+4. Install your favourite MPI implementation
+   E.g. MPICH2 (http://www.mpich.org) provides precompiled binaries.
 
-5. Run the CMake GUI.
+5. Install libNetCDF C and C++ libraries
+   Download "The netCDF C library and utilities" and "The netCDF legacy and netCDF-4 C++ libraries"
+   from the official netCDF website (http://www.unidata.ucar.edu/downloads/netcdf/index.jsp) and build them.
+   Alternatively you may try the precompiled binaries from http://www.unidata.ucar.edu/software/netcdf/win_netcdf/.
+
+6. Create a build directory (e.g. $BGURLS_ROOT/build) for bGURLS++.
+
+7. Run the CMake GUI.
 You will have to set the source directory to the root directory holding bGURLS++ source code, and the build directory to the directory created at the previous step.
 After pressing the configure button, you have to set the values of some variables used for building and installing bGURLS++.
 See the section <a href="#wiki-Configuring_bGURLS">Configuring bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
 After having configured the build options, press the generate button to create the solution file.
 
-6. Build bGURLS++ by opening and building the solution under Visual Studio.
+8. Build bGURLS++ by opening and building the solution under Visual Studio.
 
-7. Install bGURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
+9. Install bGURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
 
 ====Configuring bGURLS++====
 
