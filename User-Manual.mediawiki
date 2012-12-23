@@ -239,8 +239,8 @@ and store them in the file names specified in the structure <code>files</code>
  bigMatricesBuild(files)
 
 The data set is now prepared for running the learning pipeline with the <code>bgurls</code> command. This phase behaves almost completely as in GURLS. The only differences are that: 
-* we need not to load the data into memory, but simply 'load' the bigarray, that is loading the information necessary to access the data blockwise. 
-* we have to specify in the opt structure the path where the already computed matrix multiplications, and bigarrays for validation data are stored.
+* we need not to load the data into memory, but simply 'load' the bigarray, that is load the information necessary to access the data blockwise. 
+* we have to specify in the options' structure the path where the already computed matrix multiplications, and bigarrays for validation data are stored.
 
 Let us first define the option structure as in GURLS
  name = fullfile(wpath,'gurls');
