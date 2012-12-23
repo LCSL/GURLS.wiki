@@ -192,6 +192,109 @@ however <code>bgurls</code> requires the options' structure to have  the additio
 * <code>Xvatyva_filename</code>: the name of the files where pre-computed matrix Xva'yva is stored
 
 
+===bGURLS example===
+Let us consider the demo <code>bigdemoA.m</code> in the demo directory to better understand the usage of bGURLS. The demo computes a linear classifier with  the regularization parameter chosen via hold-out validation, and then evaluate the prediction accuracy on a test set. 
+The data set used in the demo is the <code>bio</code> data set used in Lauer and Guermeur 2011, which is saved 
+in the demo directory as a .zip file, 'bio\_unique.zip', containing two files:
+* 'X.csv': containing the input nxd data matrix, where n is the number of samples (24,942) and d is the number of variables (68) 
+* 'Y.csv': containing the input nx1 label vector
+Note that the bio data is not properly a big data set, as it could reside in memory, however it is large enough to make it reasonable to use bGURLS.
+
+In the following we examine the salient part of the demo in details.
+First unzip the data file
+ unzip('bio_unique.zip','bio_unique')
+and set the name of the data files
+ filenameX = 'bio_unique/X.csv'; %nxd input data matrix
+ filenameY = 'bio_unique/y.csv'; %nx1 or 1xn labels vector
+
+Now set the size of the blocks for the bigarrays (matrices of size blocksizexd must fit into memory): 
+ blocksize = 1000; 
+the fraction of total samples to be used for testing:
+ test_hoproportion = .2;
+the fraction of training samples to be used for validation:
+ va_hoproportion = .2;  
+and the directory where all processed data is going to be stored:
+ dpath = 'bio_data_processed'; 
+
+Now set the prefix of the files that will constitute the bigarrays
+ mkdir(dpath)
+ files.Xtrain_filename = fullfile(dpath, 'bigarrays/Xtrain');
+ files.ytrain_filename = fullfile(dpath, 'bigarrays/ytrain');
+ files.Xtest_filename = fullfile(dpath, 'bigarrays/Xtest');
+ files.ytest_filename = fullfile(dpath, 'bigarrays/ytes');
+ files.Xva_filename = fullfile(dpath, 'bigarrays/Xva');
+ files.yva_filename = fullfile(dpath, 'bigarrays/yva');
+and the name of the files where pre-computed matrices will be stored
+ files.XtX_filename = fullfile(dpath, 'XtX.mat');
+ files.Xty_filename = fullfile(dpath, 'Xty.mat');
+ files.XvatXva_filename = fullfile(dpath,'XvatXva.mat');
+ files.Xvatyva_filename = fullfile(dpath, 'Xvatyva.mat');
+
+We are now ready to prepare the data for bGURLS.
+The following line of command reads files <code>filenameX</code> and <code>filenameY</code> blockwise -- thus avoiding to load all file at the same time-- and stores them in the bigarray format, after having split the data into train, validation and test set
+ bigTrainTestPrepare(filenameX, filenameY,files,blocksize,va_hoproportion,test_hoproportion)
+Bigarrays are now stored in the file names specified in the structure <code>files</code>.
+We can now precompute matrices that  will be recursively used in the training phase,
+and store them in the file names specified in the structure <code>files</code>
+ bigMatricesBuild(files)
+
+The data set is now prepared for running the learning pipeline with the <code>bgurls</code> command. This phase behaves almost completely as in GURLS. The only differences are that: 
+* we need not to load the data into memory, but simply 'load' the bigarray, that is loading the information necessary to access the data blockwise. 
+* we have to specify in the opt structure the path where the already computed matrix multiplications, and bigarrays for validation data are stored.
+
+Let us first define the option structure as in GURLS
+ name = fullfile(wpath,'gurls');
+ opt = bigdefopt(name);
+ opt.seq = {'paramsel:dhoprimal','rls:dprimal','pred:primal','perf:macroavg'};
+ opt.process{1} = [2,2,0,0];
+ opt.process{2} = [3,3,2,2];
+Note that no task is defined for the <code>split</code> category, 
+as data has already been split in the preprocessing phase and bigarrays for  validation were built.
+In the following fragment of code we add to the options' structure the information relative to the already computed matrix multiplications and to the validation bigarrays
+ opt.files = files;
+ opt.files = rmfield(opt.files,{'Xtrain_filename';'ytrain_filename';...
+	'Xtest_filename';'ytest_filename'}); %not used by bgurls
+ opt.files.pred_filename = fullfile(dpath, 'bigarrays/pred');
+Note that we have also defined where the predicted labels shall be stored as bigarray.
+
+Now we have to 'load' bigarrays for training 
+ X = bigarray.Obj(files.Xtrain_filename);
+ y = bigarray.Obj(files.ytrain_filename);	
+ X.Transpose(true);
+ y.Transpose(true);
+and  run <code>bgurls</code> on the training set
+ bgurls(X,y,opt,1)
+	
+In order to run the testing process, we first have to 'load' bigarrays variables for test data
+ X = bigarray.Obj(files.Xtest_filename);
+ y = bigarray.Obj(files.ytest_filename);	
+ X.Transpose(true);
+ y.Transpose(true);
+and then we can finally run <code>bgurls</code> on the test set
+ bgurls(X,y,opt,2);
+	
+Now you should have a mat file named 'gurls.mat' in your path.
+This file contains all the information about your experiment.
+If you want to see the mean accuracy, for example, load the file
+in your workspace and type 
+ >> mean(opt.perf.acc)
+If you are interested in visualizing or printing stats and facts
+about your experiment, check the documentation about the summarizing functions in the gurls package.
+
+
+===Dealing with other data formats===
+Other two demos can be found in the 'demo' directory. The three demo differ in the format of the input data, as we tried to provide examples for the most common data formats.  
+The data set used in <code>bigdemoB</code> is again the bio data set, though in a slightly different format as it is already split into  train and test data. The <code>bigTrainPrepare</code> and <code>bigTestPrepare</code> take care of preparing the train and test set separately. 
+
+The data set used in <code>bigdemoC</code> is the ImageNet data set, which is automatically downloaded  from http://bratwurst.mit.edu/sbow.tar, when running the demo. This data set is stored in 1000 .mat files where the i-th file contains the variable <code>x</code> which is a dxn_i input data matrix for the n_i samples of class i. The <code>bigTrainTestPrepare_manyfiles</code> takes care of preparing the bigarrays for the ImageNet data format.
+Note that, while the bio data is not properly a big data set, the Image Net occupy about 1G of RAM and can thus be called a big data set. 
+
+In order to run bGURLS on other data formats, one can simply use <code>bigdemoA</code> after having  substituted the line 
+ bigTrainTestPrepare(filenameX, filenameY,files,blocksize,va_hoproportion,test_hoproportion)
+with a suitable fragment of code.
+The remainder of the data preparation, that is the computation and storage of the relevant matrices, can be left unchanged.
+
+
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
 Below we show the usage of these set of functions for two sets of experiments each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
