@@ -173,6 +173,25 @@ bGURLS relies on a simple interface -- developed ad-hoc and called ''Gurls Distr
 
 [[https://github.com/CBCL/GURLS/raw/master/images/bGURLS-design.png|center|frame|alt=bGurls Design]] 
 
+The bGURLS Core is identified with the <code>bgurls</code> command, which behaves as <code>gurls</code>.  
+As <code>gurls</code>  it accepts exactly four arguments:
+* the bigarray of the input data.
+* the bigarray of the labels vector.
+* An options' structure.
+* A job-id number.
+
+The options' structure is built through the <code>bigdefopt</code> function with default fields and values. 
+Most of the main fields in the options' structure are the same as in GURLS, 
+however <code>bgurls</code> requires the options' structure to have  the additional field <code>files</code>, which must be a structure with fields:
+* <code>Xva_filename</code>: the prefix of the files that constitute the bigarray of the input data used for validation 
+* <code>yva_filename</code>: the prefix of the files that  constitute the bigarray of the labels vector used for validation 
+* <code>pred_filename</code>: the prefix of the files that  constitute the bigarray of the predicted labels for the test set
+* <code>XtX_filename</code>: the name of the files where pre-computed matrix X'X is stored
+* <code>Xty_filename</code>: the name of the files where pre-computed matrix Xt'y is stored
+* <code>XvatXva_filename</code>: the name of the files where pre-computed matrix Xva'Xva is stored
+* <code>Xvatyva_filename</code>: the name of the files where pre-computed matrix Xva'yva is stored
+
+
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
 Below we show the usage of these set of functions for two sets of experiments each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
