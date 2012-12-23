@@ -282,11 +282,11 @@ about your experiment, check the documentation about the summarizing functions i
 
 
 ===Dealing with other data formats===
-Other two demos can be found in the 'demo' directory. The three demo differ in the format of the input data, as we tried to provide examples for the most common data formats.  
+Other two demos can be found in the 'demo' directory. The three demos differ in the format of the input data, as we tried to provide examples for the most common data formats.  
 The data set used in <code>bigdemoB</code> is again the bio data set, though in a slightly different format as it is already split into  train and test data. The <code>bigTrainPrepare</code> and <code>bigTestPrepare</code> take care of preparing the train and test set separately. 
 
 The data set used in <code>bigdemoC</code> is the ImageNet data set, which is automatically downloaded  from http://bratwurst.mit.edu/sbow.tar, when running the demo. This data set is stored in 1000 .mat files where the i-th file contains the variable <code>x</code> which is a dxn_i input data matrix for the n_i samples of class i. The <code>bigTrainTestPrepare_manyfiles</code> takes care of preparing the bigarrays for the ImageNet data format.
-Note that, while the bio data is not properly a big data set, the Image Net occupy about 1G of RAM and can thus be called a big data set. 
+Note that, while the bio data is not properly a big data set, the ImageNet occupies about 1G of RAM and can thus be called a big data set. 
 
 In order to run bGURLS on other data formats, one can simply use <code>bigdemoA</code> after having  substituted the line 
  bigTrainTestPrepare(filenameX, filenameY,files,blocksize,va_hoproportion,test_hoproportion)
