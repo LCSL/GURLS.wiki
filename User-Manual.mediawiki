@@ -162,6 +162,16 @@ and the code fragment specifying the sequence of instructions for the testing pr
  *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load;
  *process2 << GURLS:: computeNsave << GURLS:: computeNsave;
  *process2 << GURLS:: computeNsave;
+
+
+==bGURLS Usage==
+
+The bGURLS package includes all the design patterns described for GURLS, and has been complemented with additional big data and distributed computation capabilities.
+Big data support is obtained using a data structure called ''bigarray'', which allows to handle data matrices as large as a machine's available space on hard drive instead of its RAM: we store the entire dataset on disk and load only small chunks in memory when required. 
+
+bGURLS relies on a simple interface -- developed ad-hoc and called ''Gurls Distributed Manager'' (GDM) -- to distribute matrix-matrix multiplications, thus allowing users to perform the important task of kernel matrix computation on a distributed network of computing nodes.  After this step, the subsequent tasks behave as in GURLS.
+
+
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
 Below we show the usage of these set of functions for two sets of experiments each one run 5 times. First we have to run the experiments. <code>nRuns</code> contains the number of runs for each experiment, and <code>filestr</code> contains the names of the experiments. 
