@@ -171,6 +171,7 @@ Big data support is obtained using a data structure called ''bigarray'', which a
 
 bGURLS relies on a simple interface -- developed ad-hoc and called ''Gurls Distributed Manager'' (GDM) -- to distribute matrix-matrix multiplications, thus allowing users to perform the important task of kernel matrix computation on a distributed network of computing nodes.  After this step, the subsequent tasks behave as in GURLS.
 
+[[https://github.com/CBCL/GURLS/raw/master/images/bGURLS-design.png|center|frame|alt=bGurls Design]] 
 
 ==Results visualization==
 You can visualize the results of one or more  experiments (i.e. GURLS pipelines) using the <code>summary_*</code> functions. 
