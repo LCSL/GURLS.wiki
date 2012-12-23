@@ -252,8 +252,7 @@ Note that no task is defined for the <code>split</code> category,
 as data has already been split in the preprocessing phase and bigarrays for  validation were built.
 In the following fragment of code we add to the options' structure the information relative to the already computed matrix multiplications and to the validation bigarrays
  opt.files = files;
- opt.files = rmfield(opt.files,{'Xtrain_filename';'ytrain_filename';...
-	'Xtest_filename';'ytest_filename'}); %not used by bgurls
+ opt.files = rmfield(opt.files,{'Xtrain_filename';'ytrain_filename';'Xtest_filename';'ytest_filename'}); %not used by bgurls
  opt.files.pred_filename = fullfile(dpath, 'bigarrays/pred');
 Note that we have also defined where the predicted labels shall be stored as bigarray.
 
