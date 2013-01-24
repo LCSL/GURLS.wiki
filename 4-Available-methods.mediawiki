@@ -1,7 +1,6 @@
 =GURLS=
 {| class="wikitable"
 |+List of Gurls tasks organized by category
-|-
 ! Task category
 ! Description
 ! Available tasks
@@ -71,7 +70,6 @@ gpregr
 =GURLS++=
 {| class="wikitable"
 |+List of Gurls++ tasks organized by category
-|-
 ! Task category
 ! Class name
 ! Available subclasses (tasks)
@@ -112,7 +110,6 @@ gpregr
 =bGURLS=
 {| class="wikitable"
 |+List of bGurls tasks organized by category
-|-
 ! Task category
 ! Available tasks
 |-
@@ -134,7 +131,6 @@ pegasos,
 =bGURLS++=
 {| class="wikitable"
 |+List of bGurls++ tasks organized by category
-|-
 ! Task category
 ! Class name
 ! Available subclasses (tasks)
