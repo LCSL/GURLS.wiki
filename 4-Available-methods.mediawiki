@@ -115,6 +115,13 @@ gpregr
 |}
 
 =bGURLS=
+The GURLS module is composed of the following files and folders:
+* bgurls.m, implementing the bGURLS core
+* bigdefopt.m, a function used to build a default options' structure
+* demo, a folder containg the demos and the data
+* utils, a folder containing utility functions
+* adm, a folder containing utility functions for bigarrays and distributed computing management
+* tasks folder and files, where the available tasks are listed in the following table
 {| class="wikitable"
 |+List of bGurls tasks organized by category
 ! Task category
@@ -122,11 +129,11 @@ gpregr
 |-
 |bigparamsel
 |hoprimal, 
-calibratesgd
+calibratesgd, dhoprimal,
 |-
 |bigrls
 |primal, 
-pegasos, 
+pegasos, dprimal
 |- 
 |bigpred
 |primal
