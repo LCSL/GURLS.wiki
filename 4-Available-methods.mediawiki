@@ -1,11 +1,11 @@
 =GURLS=
-The GURLS module is composed of the following files and folders:
+The GURLS module is composed of the following files and directories:
 * gurls.m, implementing the GURLS core
 * defopt.m, a function used to build a default options' structure
-* demo, a folder containg the demos and the data
+* demo, a directory containg the demos and the data
 * quickandirty, a folder containing 2 functions for fast GURLS usage
-* utils, a folder containing utility functions
-* tasks folder and files, where the available tasks are listed in the following table
+* utils, a directory containing utility functions
+* tasks directory and files, where the available tasks are listed in the following table
 {| class="wikitable"
 |+List of Gurls tasks organized by category
 ! Task category
@@ -75,6 +75,13 @@ gpregr
 |}
 
 =GURLS++=
+The GURLS++ module is composed of the following directories:
+* include, directory containing the headers of the GURLS++ core and tasks, and the implementation of template classes and methods
+* src, directory containing the implementation of the non template classes and methods 
+* demo, containing the demos
+* data, containing examples of data
+* doc, containing the documentation (after running doxygen)
+
 {| class="wikitable"
 |+List of Gurls++ tasks organized by category
 ! Task category
@@ -124,13 +131,13 @@ gpregr
 |}
 
 =bGURLS=
-The GURLS module is composed of the following files and folders:
+The GURLS module is composed of the following files and directories:
 * bgurls.m, implementing the bGURLS core
 * bigdefopt.m, a function used to build a default options' structure
-* demo, a folder containg the demos and the data
-* utils, a folder containing utility functions
-* adm, a folder containing utility functions for bigarrays and distributed computing management
-* tasks folder and files, where the available tasks are listed in the following table
+* demo, a directory containg the demos and the data
+* utils, a directory containing utility functions
+* adm, a directory containing utility functions for bigarrays and distributed computing management
+* tasks directory and files, where the available tasks are listed in the following table
 {| class="wikitable"
 |+List of bGurls tasks organized by category
 ! Task category
@@ -155,6 +162,12 @@ pegasos, dprimal
 |}
 
 =bGURLS++=
+The bGURLS++ module is composed of the following directories:
+* include, directory containing the headers of the bGURLS++ core and tasks, and the implementation of template classes and methods
+* src, directory containing the implementation of the non template classes and methods 
+* demo, containing the demos
+* data, containing examples of data
+* doc, containing the documentation (after running doxygen)
 {| class="wikitable"
 |+List of bGurls++ tasks organized by category
 ! Task category
