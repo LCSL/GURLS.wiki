@@ -97,7 +97,7 @@ The GURLS++ module is composed of the following directories:
 |paramsel
 |Performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
 |ParamSelection
-|LoocvDual, LoocvPrimal, HoDual, HoPrimal, SiglamHo, Siglam, FixLambda FixSigLam, BfDual, BfPrimal, HoPrimalr, HoDualr, LooGPRegr, HoGPRegr, SigLamLooGPRegr, SigLamHoGPRegr, CalibrateSGD
+|LoocvDual, LoocvPrimal, HoDual, HoPrimal, SiglamHo, Siglam, FixLambda FixSigLam, HoPrimalr, HoDualr, LooGPRegr, HoGPRegr, SigLamLooGPRegr, SigLamHoGPRegr, CalibrateSGD
 |-
 |kernel
 |Builds the symmetric kernel matrix to be used for training
@@ -141,6 +141,7 @@ The GURLS module is composed of the following files and directories:
 {| class="wikitable"
 |+List of bGurls tasks organized by category
 ! Task category
+! Description
 ! Available tasks
 |-
 |bigparamsel
@@ -158,6 +159,7 @@ pegasos, dprimal
 |primal
 |-
 |bigperf
+|Assess prediction performance 
 |macroavg
 |}
 
@@ -197,6 +199,7 @@ The bGURLS++ module is composed of the following directories:
 |-
 |bigperf
 |BigPerformance
+|Assess prediction performance 
 |MacroAvg
 |}
 
