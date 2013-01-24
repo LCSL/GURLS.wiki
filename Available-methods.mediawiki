@@ -1,3 +1,4 @@
+== GURLS
 {| class="wikitable"
 |+List of Gurls tasks organized by category
 |-
@@ -67,9 +68,9 @@ gpregr
 |maxscore, gap, boltzmangap, boltzman
 |}
 
-
+==GURLS++
 {| class="wikitable"
-|+List of Gurls tasks organized by category
+|+List of Gurls++ tasks organized by category
 |-
 ! Task category
 ! Class name
@@ -107,4 +108,56 @@ gpregr
 |Confidence
 |ConfMaxScore, ConfGap, ConfBoltzmanGap, ConfBoltzman
 |}
+
+== bGURLS
+{| class="wikitable"
+|+List of bGurls tasks organized by category
+|-
+! Task category
+! Available tasks
+|-
+|bigparamsel
+|hoprimal, 
+calibratesgd
+|-
+|bigrls
+|primal, 
+pegasos, 
+|- 
+|bigpred
+|primal
+|-
+|bigperf
+|macroavg
+|}
+
+==bGURLS++
+{| class="wikitable"
+|+List of bGurls++ tasks organized by category
+|-
+! Task category
+! Class name
+! Available subclasses (tasks)
+|-
+|bigsplit
+|BigSplit
+|Ho
+|-
+|bigparamsel
+|BigParamSelection
+|HoPrimal, CalibrateSGD
+|-
+|bigrls
+|BigOptimizer
+|RLSPrimal, RLSPegasos
+|-
+|bigpred
+|BigPrediction
+|PredPrimal
+|-
+|bigperf
+|BigPerformance
+|MacroAvg
+|}
+
 
