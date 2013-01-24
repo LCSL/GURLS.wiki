@@ -17,7 +17,7 @@ The GURLS module is composed of the following files and folders:
 |ho
 |-
 |paramsel
-|performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
+|Performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
 |fixlambda, 
 loocvprimal, 
 loocvdual, 
@@ -39,7 +39,7 @@ siglamhogpregr,
 siglamloogpregr, 
 |-
 |kernel
-|builds the symmetric kernel matrix to be used for training
+|Builds the symmetric kernel matrix to be used for training
 |chisquared, 
 linear, 
 load, 
@@ -47,7 +47,7 @@ randfeats,
 rbf
 |-
 |rls
-|solves RLS optimization problem
+|Computes the optimizer
 |primal, 
 dual, 
 auto, 
@@ -58,19 +58,19 @@ randfeats,
 gpregr
 |-
 |predkernel
-|builds the train-test kernel matrix
+|Builds the train-test kernel matrix
 |traintest
 |- 
 |pred
-|predicts the labels
+|Predicts the labels
 |primal, dual, randfeats, gpregr
 |-
 |perf
-|assess prediction performance
+|Assess prediction performance
 |macroavg, precrec, rmse
 |-
 |conf
-|computes a confidence for the highest scoring class
+|Computes a confidence for the highest scoring class
 |maxscore, gap, boltzmangap, boltzman
 |}
 
@@ -78,39 +78,48 @@ gpregr
 {| class="wikitable"
 |+List of Gurls++ tasks organized by category
 ! Task category
+! Description
 ! Class name
 ! Available subclasses (tasks)
 |-
 |split
+|Splits data into one or more pair of training and validation sets
 |Split
 |Ho
 |-
 |paramsel
+|Performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
 |ParamSelection
 |LoocvDual, LoocvPrimal, HoDual, HoPrimal, SiglamHo, Siglam, FixLambda FixSigLam, BfDual, BfPrimal, HoPrimalr, HoDualr, LooGPRegr, HoGPRegr, SigLamLooGPRegr, SigLamHoGPRegr, CalibrateSGD
 |-
 |kernel
+|Builds the symmetric kernel matrix to be used for training
 |Kernel
 |ChisquaredKernel, LinearKernel, RBFKernel
 |-
 |rls
+|Computes the optimizer
 |Optimizer
 |RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr
 |-
 |predkernel
+|Builds the train-test kernel matrix
 |PredKernel
 |TrainTest
 |-
 |pred
+|Predicts the labels
 |Prediction
 |PredPrimal, PredDual, PredGPRegr
 |-
 |perf
+|Assess prediction performance
 |Performance
 |MacroAvg, PrecisionRecall, Rmse
 |-
 |conf
 |Confidence
+|Computes a confidence for the highest scoring class
 |ConfMaxScore, ConfGap, ConfBoltzmanGap, ConfBoltzman
 |}
 
@@ -128,14 +137,17 @@ The GURLS module is composed of the following files and folders:
 ! Available tasks
 |-
 |bigparamsel
+|performs selection of the regularization parameter lambda and
 |hoprimal, 
 calibratesgd, dhoprimal,
 |-
 |bigrls
+|Computes the optimizer
 |primal, 
 pegasos, dprimal
 |- 
 |bigpred
+|Predicts the labels
 |primal
 |-
 |bigperf
@@ -146,22 +158,27 @@ pegasos, dprimal
 {| class="wikitable"
 |+List of bGurls++ tasks organized by category
 ! Task category
+! Description
 ! Class name
 ! Available subclasses (tasks)
 |-
 |bigsplit
+|Splits data into one or more pair of training and validation sets
 |BigSplit
 |Ho
 |-
 |bigparamsel
+|performs selection of the regularization parameter lambda
 |BigParamSelection
-|HoPrimal, CalibrateSGD
+|HoPrimal
 |-
 |bigrls
+|Computes the optimizer
 |BigOptimizer
-|RLSPrimal, RLSPegasos
+|RLSPrimal
 |-
 |bigpred
+|Predicts the labels
 |BigPrediction
 |PredPrimal
 |-
