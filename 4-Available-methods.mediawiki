@@ -1,4 +1,11 @@
 =GURLS=
+The GURLS module is composed of the following files and folders:
+* gurls.m, implementing the GURLS core
+* defopt.m, a function used to build a default options' structure
+* demo, a folder containg the demos and the data
+* quickandirty, a folder containing 2 functions for fast GURLS usage
+* utils, a folder containing utility functions
+* tasks folder and files, where the available tasks are listed in the following table
 {| class="wikitable"
 |+List of Gurls tasks organized by category
 ! Task category
