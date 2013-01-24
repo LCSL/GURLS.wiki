@@ -68,7 +68,7 @@ gpregr
 |maxscore, gap, boltzmangap, boltzman
 |}
 
-==GURLS++==
+=GURLS++=
 {| class="wikitable"
 |+List of Gurls++ tasks organized by category
 |-
@@ -90,7 +90,7 @@ gpregr
 |-
 |rls
 |Optimizer
-|RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr, primalr, dualr
+|RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr
 |-
 |predkernel
 |PredKernel
@@ -109,7 +109,7 @@ gpregr
 |ConfMaxScore, ConfGap, ConfBoltzmanGap, ConfBoltzman
 |}
 
-==bGURLS==
+=bGURLS=
 {| class="wikitable"
 |+List of bGurls tasks organized by category
 |-
@@ -131,7 +131,7 @@ pegasos,
 |macroavg
 |}
 
-==bGURLS++==
+=bGURLS++=
 {| class="wikitable"
 |+List of bGurls++ tasks organized by category
 |-
