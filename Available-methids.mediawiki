@@ -1,11 +1,67 @@
 {| class="wikitable"
-|+Gurls tasks
+|+List of Gurls tasks organized by category
 |-
-|! Task category
-|! Description
-|! Available tasks
+! Task category
+! Description
+! Available tasks
 |-
 |split
 |Splits data into one or more pair of training and validation sets
 |ho
+|-
+|paramsel
+|performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
+|fixlambda
+loocvprimal
+loocvdual
+hoprimal
+hodual
+siglam
+siglamho
+bfprimal
+bfdual
+calibratesgd
+hoprimalr
+hodualr
+horandfeats
+gpregrLambdaGrid
+gpregrSigLambGrid
+loogpregr
+hogpregr
+siglamhogpregr
+siglamloogpregr
+|-
+|kernel
+|builds the symmetric kernel matrix to be used for training
+|chisquared
+linear
+load
+randfeats
+rbf
+|-
+|rlssolves RLS optimization problem
+|primal
+dual
+auto
+pegasos
+primalr
+dualr
+randfeats
+gpregr
+|-
+|predkernel
+|builds the train-test kernel matrix
+|traintest
+|- 
+|pred
+|predicts the labels
+|primal, dual, randfeats, gpregr
+|-
+|perf
+|assess prediction performance
+|macroavg, precrec, rmse
+|-
+|conf
+|computes a confidence for the highest scoring class
+|maxscore, gap, boltzmangap, boltzman
 |}
