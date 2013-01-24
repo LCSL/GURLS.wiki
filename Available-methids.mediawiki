@@ -1,0 +1,11 @@
+{| class="wikitable"
+|+Gurls tasks
+|-
+|! Task category
+|! Description
+|! Available tasks
+|-
+|split
+|Splits data into one or more pair of training and validation sets
+|ho
+|}
