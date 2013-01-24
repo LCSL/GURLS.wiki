@@ -1,4 +1,4 @@
-==GURLS==
+=GURLS=
 {| class="wikitable"
 |+List of Gurls tasks organized by category
 |-
