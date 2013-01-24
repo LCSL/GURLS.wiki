@@ -11,42 +11,43 @@
 |-
 |paramsel
 |performs selection of the regularization parameter lambda and, if using Gaussian kernel, also of  the kernel parameter sigma
-|fixlambda
-loocvprimal
-loocvdual
-hoprimal
-hodual
-siglam
-siglamho
-bfprimal
-bfdual
-calibratesgd
-hoprimalr
-hodualr
-horandfeats
-gpregrLambdaGrid
-gpregrSigLambGrid
-loogpregr
-hogpregr
-siglamhogpregr
-siglamloogpregr
+|fixlambda, 
+loocvprimal, 
+loocvdual, 
+hoprimal, 
+hodual, 
+siglam, 
+siglamho, 
+bfprimal, 
+bfdual, 
+calibratesgd, 
+hoprimalr, 
+hodualr, 
+horandfeats, 
+gpregrLambdaGrid, 
+gpregrSigLambGrid, 
+loogpregr, 
+hogpregr, 
+siglamhogpregr, 
+siglamloogpregr, 
 |-
 |kernel
 |builds the symmetric kernel matrix to be used for training
-|chisquared
-linear
-load
-randfeats
+|chisquared, 
+linear, 
+load, 
+randfeats, 
 rbf
 |-
-|rlssolves RLS optimization problem
-|primal
-dual
-auto
-pegasos
-primalr
-dualr
-randfeats
+|rls
+|solves RLS optimization problem
+|primal, 
+dual, 
+auto, 
+pegasos, 
+primalr, 
+dualr, 
+randfeats, 
 gpregr
 |-
 |predkernel
@@ -65,3 +66,45 @@ gpregr
 |computes a confidence for the highest scoring class
 |maxscore, gap, boltzmangap, boltzman
 |}
+
+
+{| class="wikitable"
+|+List of Gurls tasks organized by category
+|-
+! Task category
+! Class name
+! Available subclasses (tasks)
+|-
+|split
+|Split
+|Ho
+|-
+|paramsel
+|ParamSelection
+|LoocvDual, LoocvPrimal, HoDual, HoPrimal, SiglamHo, Siglam, FixLambda FixSigLam, BfDual, BfPrimal, HoPrimalr, HoDualr, LooGPRegr, HoGPRegr, SigLamLooGPRegr, SigLamHoGPRegr, CalibrateSGD
+|-
+|kernel
+|Kernel
+|ChisquaredKernel, LinearKernel, RBFKernel
+|-
+|rls
+|Optimizer
+|RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr, primalr, dualr
+|-
+|predkernel
+|PredKernel
+|TrainTest
+|-
+|pred
+|Prediction
+|PredPrimal, PredDual, PredGPRegr
+|-
+|perf
+|Performance
+|MacroAvg, PrecisionRecall, Rmse
+|-
+|conf
+|Confidence
+|ConfMaxScore, ConfGap, ConfBoltzmanGap, ConfBoltzman
+|}
+
