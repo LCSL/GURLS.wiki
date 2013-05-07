@@ -41,9 +41,11 @@ GURLS++ depends on several external libraries:
 =====bGURLS++dependencies=====
 In addition to the GURLS++ dependencies, bGURLS++ also depends on:
 
-* An MPI implementation. BGURLS++has been successfully tested with MPICH http://www.mpich.org/;
-* Zlib http://www.mpich.org/;
-* LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
+*An MPI implementation. BGURLS++has been successfully tested with MPICH http://www.mpich.org/;
+
+*Zlib http://www.mpich.org/;
+
+*LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
 
 =====Automatic dependencies building=====
 The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section Configuring GURLS++/bGURLS++ below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
