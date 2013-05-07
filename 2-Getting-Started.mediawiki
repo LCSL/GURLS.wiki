@@ -46,7 +46,7 @@ In addition to the GURLS++ dependencies, bGURLS++ also depends on:
 * LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
 
 =====Automatic dependencies building=====
-The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section [[Configuring GURLS++/bGURLS++]] <a href="#wiki-Configuring_GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
+The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section [[#Configuring GURLS++/bGURLS++]] <a href="#wiki-Configuring_GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
 
 ====Installing GURLS++/bGURLS++ on Linux====
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 12.04). For other distributions, the same packages must be installed with the distribution-specific method.
