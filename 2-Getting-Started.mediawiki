@@ -20,9 +20,24 @@ Then open MATLAB and execute:
 This will add all the important directories to your path. 
 Run savepath if you want the installation to be permanent.
 
-===Installing GURLS++===
+===Installing GURLS++/bGURLS++===
 
-In the following we assume the the source code of GURLS++ is located at `$GURLS_ROOT`.
+GURLS++and BGURLS++are part of the same project, called gurls. Users may choose what libraries will be built during project configuration (See section Configuring GURLS++/BGURLS++ for details).
+In the following we assume that the directory where "gurls++" and "bgurls++" directories reside is located at GURLSROOT.
+
+====GURLS++dependencies====
+GURLS++ depends on several external libraries:
+
+*A Blas/Lapack implementation. Currently we support:
+** ATLAS: http://math-atlas.sourceforge.net;
+** AMD’s ACML: http://developer.amd.com/libraries/acml;
+** Intel’s MKL: http://software.intel.com/en-us/articles/intel-mkl;
+** Netlib’s reference implementation: http://www.netlib.org/blas and http:
+//www.netlib.org/lapack/.
+** OpenBLAS: http://xianyi.github.io/OpenBLAS/ (Currently only under Linux);
+ 
+* Boost’s (v1.46. or higher) libraries serialization, date_time, filesystem, unit_test_framework,
+system, signals.
 
 ====Installing GURLS++ on Linux====
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 10.04). For other distributions, the same packages must be installed with the distribution-specific method.
