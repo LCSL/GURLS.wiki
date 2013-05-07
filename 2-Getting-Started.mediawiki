@@ -43,7 +43,7 @@ In addition to the GURLS++ dependencies, bGURLS++ also depends on:
 
 * An MPI implementation. BGURLS++has been successfully tested with MPICH http://www.mpich.org/;
 * Zlib http://www.mpich.org/;
-* LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
+* LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
 
 =====Automatic dependencies building=====
 The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section Configuring GURLS++/bGURLS++ below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
@@ -100,7 +100,7 @@ Using the command-line interface you will be presented with a textual menu, wher
 # At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
 # Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables. After the first configuration the following variables should be checked:
 
-* <code>CMAKE_INSTALL_PREFIX</code> The path where the library will be installed to;
+* <code>CMAKE_INSTALL_PREFIX</code> The path where the library will be installed to;
 * <code>GURLS_BUILD_GURLSPP (ON)</code>: Build GURLS++.If set to ON CMake also evaluates the variables
 ** <code>GURLSPP_BUILD_DEMO (OFF)</code>: Enable the building of the GURLS++demo programs;
 ** <code>GURLSPP_BUILD_DOC (OFF)</code>: Enable the building of the GURLS++documentation using doxygen;
