@@ -22,7 +22,7 @@ Run savepath if you want the installation to be permanent.
 
 ===Installing GURLS++/bGURLS++===
 
-GURLS++and BGURLS++are part of the same project, called gurls. Users may choose what libraries will be built during project configuration (See section <a href="#wiki-Configuring_GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> for details).
+GURLS++and BGURLS++are part of the same project, called gurls. Users may choose what libraries will be built during project configuration (See section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> for details).
 In the following we assume that the directory where "gurls++" and "bgurls++" directories reside is located at GURLSROOT.
 
 ====Dependencies====
@@ -46,7 +46,7 @@ In addition to the GURLS++ dependencies, bGURLS++ also depends on:
 * LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
 
 =====Automatic dependencies building=====
-The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section <a href="#wiki-Configuring-GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
+The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
 
 ====Installing GURLS++/bGURLS++ on Linux====
 Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 12.04). For other distributions, the same packages must be installed with the distribution-specific method.
@@ -61,7 +61,7 @@ Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 1
 4. Run cmake into the build directory
  $ cd build
  $ ccmake ..
-The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section <a href="#wiki-Configuring_GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
+The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
 
 5. Start building
  $ make
@@ -85,7 +85,7 @@ library binaries for free.
 
 # Run the CMake GUI.
 You will have to set the source directory to $GURLSROOT directory, and the build directory to the directory created at the previous step.
-After pressing the configure button, you have to set the values of some variables used for building and installing the libraries. See the section <a href="#wiki-Configuring_GURLS++/bGURLS++">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
+After pressing the configure button, you have to set the values of some variables used for building and installing the libraries. See the section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
 After having configured the build options, press the generate button to create the solution file.
 
 # Open the generated solution under Visual Studio and build it.
