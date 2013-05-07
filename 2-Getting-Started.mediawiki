@@ -32,42 +32,43 @@ GURLS++ depends on several external libraries:
 ** ATLAS: http://math-atlas.sourceforge.net;
 ** AMD’s ACML: http://developer.amd.com/libraries/acml;
 ** Intel’s MKL: http://software.intel.com/en-us/articles/intel-mkl;
-** Netlib’s reference implementation: http://www.netlib.org/blas and http:
-//www.netlib.org/lapack/.
+** Netlib’s reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/.
 ** OpenBLAS: http://xianyi.github.io/OpenBLAS/ (Currently only under Linux);
  
 * Boost’s (v1.46. or higher) libraries serialization, date_time, filesystem, unit_test_framework,
 system, signals.
 
-====Installing GURLS++ on Linux====
-Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 10.04). For other distributions, the same packages must be installed with the distribution-specific method.
+====bGURLS++dependencies====
+In addition to the GURLS++ dependencies, bGURLS++ also depends on:
+* An MPI implementation. BGURLS++has been successfully tested with MPICH http://www.mpich.org/;
+* Zlib http://www.mpich.org/;
+* LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
+
+=====Automatic dependencies building====
+The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section Configuring GURLS++/bGURLS++ below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
+
+====Installing GURLS++/bGURLS++ on Linux====
+Below we describe how to build and install GURLS++ on Ubuntu (tested on Ubuntu 12.04). For other distributions, the same packages must be installed with the distribution-specific method.
 
 1. Install the cmake build system (www.cmake.org/)
- $ sudo apt-get install cmake
-2. Install your favourite Blas/Lapack implementation. Currently we support:
-* ATLAS: http://math-atlas.sourceforge.net;
-* AMD's ACML: http://developer.amd.com/libraries/acml;
-* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
-* Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
- $ sudo apt-get install libblas-dev libblas3gf liblapack-dev liblapack3gf
-3. Install Boost's libraries date_time and serialization
- $ sudo apt-get install libboost-serialization1.40.0 
- libboost-serialization1.40-dev 
- libboost-date-time1.40.0 libboost-date-time1.40-dev
-4. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
+ $ sudo apt-get install cmake cmake-curses-gui
+2. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for gfortran:
  $ sudo apt-get install gfortran
-5. Create a build directory (e.g. "build") for GURLS++
+3. Create a build directory (e.g. "build") for GURLS++
  $ cd $GURLS_ROOT
  $ mkdir build
-6. Run cmake into the build directory
+4. Run cmake into the build directory
  $ cd build
  $ ccmake ..
 The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing GURLS++. See the section <a href="#wiki-Configuring_GURLS">Configuring GURLS++</a> below for more information on these variables and how to set them to appropriate values.
 
-7. Start GURLS++ building
+5. Start building
  $ make
-8. Install GURLS++ to the path defined at configuration time
+6. Install the library(ies) to the path defined at configuration time
  $ make install
+The command wil also install to the same path all the dependencies that user chose to
+build automatically.
+
 
 ====Installing GURLS++ on Windows====
 
