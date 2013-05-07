@@ -25,7 +25,8 @@ Run savepath if you want the installation to be permanent.
 GURLS++and BGURLS++are part of the same project, called gurls. Users may choose what libraries will be built during project configuration (See section Configuring GURLS++/BGURLS++ for details).
 In the following we assume that the directory where "gurls++" and "bgurls++" directories reside is located at GURLSROOT.
 
-====GURLS++dependencies====
+====Dependencies====
+=====GURLS++dependencies=====
 GURLS++ depends on several external libraries:
 
 *A Blas/Lapack implementation. Currently we support:
@@ -38,13 +39,13 @@ GURLS++ depends on several external libraries:
 * Boost’s (v1.46. or higher) libraries serialization, date_time, filesystem, unit_test_framework,
 system, signals.
 
-====bGURLS++dependencies====
+=====bGURLS++dependencies=====
 In addition to the GURLS++ dependencies, bGURLS++ also depends on:
 * An MPI implementation. BGURLS++has been successfully tested with MPICH http://www.mpich.org/;
 * Zlib http://www.mpich.org/;
 * LibHDF5 v1.8.9 http://www.hdfgroup.org/HDF5/ compiled enabling parallel support and zlib (Libhdf5 v1.8.10 or higher is proved to not work properly);
 
-=====Automatic dependencies building====
+=====Automatic dependencies building=====
 The GURLS++/bGURLS++ CMake configurator suppports automatic downloading and building of all dependencies by setting the GURLS_USE_EXTERNALS variable (See section Configuring GURLS++/bGURLS++ below for details). Due to licence restrictions, on Windows this "Superbuild" system does not permit to automatically install a blas/lapack implementation so users must install manually blas/lapack libraries.
 
 ====Installing GURLS++/bGURLS++ on Linux====
