@@ -101,7 +101,7 @@ Using the command-line interface you will be presented with a textual menu, wher
 # Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables. After the first configuration the following variables should be checked:
 
 * <code>CMAKE_INSTALL_PREFIX</code> The path where the library will be installed to;
-* <code>GURLS_BUILD_GURLSPP (ON)</code>: Build GURLS++.If set to ON CMake also evaluates the variables
+* <code>GURLS_BUILD_GURLSPP (ON)</code>: Build GURLS++.If set to ON CMake also evaluates the variables
 ** <code>GURLSPP_BUILD_DEMO (OFF)</code>: Enable the building of the GURLS++demo programs;
 ** <code>GURLSPP_BUILD_DOC (OFF)</code>: Enable the building of the GURLS++documentation using doxygen;
 ** <code>GURLSPP_BUILD_MISC (OFF)</code>: Enable the building of the GURLS++miscellaneous programs;
