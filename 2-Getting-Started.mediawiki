@@ -72,157 +72,67 @@ build automatically.
 
 ====Installing GURLS++ on Windows====
 
-Below we describe how to build and install GURLS++ on Windows with Visual Studio (tested with VS Express 2010 on Windows 7 and with VS Express 2008 on Windows Vista).
+Below we describe how to build and install GURLS++ on Windows with Visual Studio (tested with VS Express 2010 and VS Express 2008).
 
 1. Install the CMake build system downloading the installer from http://cmake.org/cmake/resources/software.html.
 
-2. Install your favourite Blas/Lapack implementation. Currently we support:
-* ATLAS: http://math-atlas.sourceforge.net;
-* AMD's ACML: http://developer.amd.com/libraries/acml;
-* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl.
-  Under Windows ACML is probably the easiest choice, since they provide the library binaries for free.
+2. Install your favourite Blas/Lapack implementation. 
+Under Windows AMD’s ACML is probably the easiest choice, since they provide the
+library binaries for free.
 
-3. Install Boost's date_time and serialization libraries following the instructions on Boost's website: http://www.boost.org/doc/libs/1_50_0/more/getting_started/windows.html.
+3. Create a build directory (e.g. $GURLSROOT/build).
 
-4. Create a build directory (e.g. $GURLS_ROOT/build) for GURLS++.
-
-5. Run the CMake GUI.
-You will have to set the source directory to the root directory holding GURLS++ source code, and the build directory to the directory created at the previous step.
-After pressing the configure button, you have to set the values of some variables used for building and installing GURLS++.
-See the section <a href="#wiki-Configuring_GURLS">Configuring GURLS++</a> below for more information on these variables and how to set them to appropriate values.
+4. Run the CMake GUI.
+You will have to set the source directory to $GURLSROOT directory, and the build directory to the directory created at the previous step.
+After pressing the configure button, you have to set the values of some variables used for building and installing the libraries. See the section <a href="#wiki-Configuring_GURLS">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
 After having configured the build options, press the generate button to create the solution file.
 
-6. Build GURLS++ by opening and building the solution under Visual Studio.
+5. Open the generated solution under Visual Studio and build it.
 
-7. Install GURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
+6. Install GURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
 
-====Configuring GURLS++====
+====Configuring GURLS++/bGURLS++====
 
 The configuration step is carried out using CMake.
 Using the command-line interface you will be presented with a textual menu, where you can change the values of some variables and configure the building settings accordingly.
 
 # At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
-# Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables, such as the location of required libraries.
-# If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
-# In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
-** <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
-** <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in GURLS are stored in binary (rather than text) files, saving storage space and time.
-** <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding GURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
-** <code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
-5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
+# Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables. After the first configuration the following variables should be checked:
+ * <code>CMAKE_INSTALL_PREFIX</code> The path where the library will be installed to;
+ * <code>GURLS_BUILD_GURLSPP (ON)</code>: Build GURLS++.If set to ON CMake also evaluates the variables
+** <code>GURLSPP_BUILD_DEMO (OFF)</code>: Enable the building of the GURLS++demo programs;
+** <code>GURLSPP_BUILD_DOC (OFF)</code>: Enable the building of the GURLS++documentation using doxygen;
+** <code>GURLSPP_BUILD_MISC (OFF)</code>: Enable the building of the GURLS++miscellaneous programs;
+** <code>GURLSPP_BUILD_TEST (OFF)</code>: Enable the building of the GURLS++test programs. You may need to enable the latter if you are interested in expanding GURLS++. If so, the directory for <code>GURLSPP_DATA_DIR</code> has to coincide with the directory that will be used to perform tests (see Section 4.5 for more details).
+* <code>GURLS_BUILD_BGURLSPP (OFF)</code>: Build bGURLS++. If set to ON CMake also evaluates the variables
+** <code>BGURLSPP_BUILD_DEMO (OFF)</code>: Enable the building of the BGURLS++demo programs;
+** <code>BGURLSPP_BUILD_DOC (OFF)</code>: Enable the building of the BGURLS++documentation using doxygen;
+** <code>BGURLSPP_BUILD_MISC (OFF)</code>: Enable the building of the BGURLS++miscellaneous programs;
+* <code>GURLS_USE_BINARY_ARCHIVES (ON)</code>: If set to ON, all data structures are stored in binary (rather than text) files, saving storage space and time;
+* <code>GURLS_USE_EXTERNALS (ON)</code>: Enable automatic building of external dependencies. If set to ON CMake also evaluates the variables
+** <code>GURLS_USE_EXTERNAL_BLAS_LAPACK (ON)</code>: Enable automatic building of blas
+and lapack, using OpenBLAS (LINUX-ONLY);
+** <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost;
+** <code>GURLS_USE_EXTERNAL_HDF5 (OFF)</code>: Enable automatic building of libHDF5
+and its dependencies(MPICH and zlib). Used only if <code>GURLS_BUILD_BGURLSPP</code>
+is set to ON.
+For each library the user didn’t check to be built automatically, CMake will search for
+their location as a required library.
 
-6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit.
-
-After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above.
-
-The same procedure outlined above is used when using the GUI of CMake, e.g. under Windows or Mac.
-
-
-
-===Installing bGURLS++===
-
-In the following we assume the the source code of bGURLS++ is located at `$BGURLS_ROOT`.
-
-====Installing bGURLS++ on Linux====
-Below we describe how to build and install bGURLS++ on Ubuntu (tested on Ubuntu 12.04). For other distributions, the same packages must be installed with the distribution-specific method.
-
-1. Install the cmake build system (www.cmake.org/)
- $ sudo apt-get install cmake
-2. Install your favourite Blas/Lapack implementation. Currently we support:
-* ATLAS: http://math-atlas.sourceforge.net;
-* AMD's ACML: http://developer.amd.com/libraries/acml;
-* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl;
-* Netlib's reference implementation: http://www.netlib.org/blas and http://www.netlib.org/lapack/. As an example, to install Netlib's Blas and Lapack run the following command:
-
- $ sudo apt-get install libblas-dev libblas3gf liblapack-dev liblapack3gf
-3. Install Boost's libraries date_time and serialization
- $ sudo apt-get install libboost-serialization1.46.0 
- libboost-serialization1.46-dev 
- libboost-date-time1.46.0 libboost-date-time1.46-dev
-
-4. Install an MPI implementation (e.g. OpenMPI)
-$ sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc
-
-5. Build libNetCDF C and C++ libraries
-Download "The netCDF C library and utilities" and "The netCDF legacy and netCDF-4 C++ libraries"
-from the official netCDF website (http://www.unidata.ucar.edu/downloads/netcdf/index.jsp) and build them.
-Building bGURLS++ using the libNetCDF packages provided by Ubuntu generates compiler errors.
-
-6. To link against some Blas and Lapack implementations you may need a fortran compiler e.g. for Netlib's Blas and Lapack:
- $ sudo apt-get install gfortran
-7. Create a build directory (e.g. "build") for bGURLS++
- $ cd $BGURLS_ROOT
- $ mkdir build
-8. Run cmake into the build directory
- $ cd build
- $ ccmake ..
-The last command will show the CMake interface, which must be used to set the values of some variables used for building and installing bGURLS++. See the section <a href="#wiki-Configuring_bGURLS">Configuring bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
-
-9. Start bGURLS++ building
- $ make
-10. Install bGURLS++ to the path defined at configuration time
- $ make install
-
-====Installing bGURLS++ on Windows====
-
-Below we describe how to build and install bGURLS++ on Windows with Visual Studio (tested with VS Express 2010 on Windows 7 and with VS Express 2008 on Windows Vista).
-
-1. Install the CMake build system downloading the installer from http://cmake.org/cmake/resources/software.html.
-
-2. Install your favourite Blas/Lapack implementation. Currently we support:
-* ATLAS: http://math-atlas.sourceforge.net;
-* AMD's ACML: http://developer.amd.com/libraries/acml;
-* Intel's MKL: http://software.intel.com/en-us/articles/intel-mkl.
-  Under Windows ACML is probably the easiest choice, since they provide the library binaries for free.
-
-3. Install Boost's date_time and serialization libraries following the instructions on Boost's website: http://www.boost.org/doc/libs/1_50_0/more/getting_started/windows.html.
-
-4. Install your favourite MPI implementation
-   E.g. MPICH2 (http://www.mpich.org) provides precompiled binaries.
-
-5. Install libNetCDF C and C++ libraries
-   Download "The netCDF C library and utilities" and "The netCDF legacy and netCDF-4 C++ libraries"
-   from the official netCDF website (http://www.unidata.ucar.edu/downloads/netcdf/index.jsp) and build them.
-   Alternatively you may try the precompiled binaries from http://www.unidata.ucar.edu/software/netcdf/win_netcdf/.
-
-6. Create a build directory (e.g. $BGURLS_ROOT/build) for bGURLS++.
-
-7. Run the CMake GUI.
-You will have to set the source directory to the root directory holding bGURLS++ source code, and the build directory to the directory created at the previous step.
-After pressing the configure button, you have to set the values of some variables used for building and installing bGURLS++.
-See the section <a href="#wiki-Configuring_bGURLS">Configuring bGURLS++</a> below for more information on these variables and how to set them to appropriate values.
-After having configured the build options, press the generate button to create the solution file.
-
-8. Build bGURLS++ by opening and building the solution under Visual Studio.
-
-9. Install bGURLS++ by explicitely building the install project included in the solution (it is not automatically built when building the solution).
-
-====Configuring bGURLS++====
-
-The configuration step is carried out using CMake.
-Using the command-line interface you will be presented with a textual menu, where you can change the values of some variables and configure the building settings accordingly.
-
-
-1. At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
-
-2. Press <code>[c]</code> for 'configure', and CMake will try to determine the correct values for all variables, such as the location of required libraries.
-
-3. If CMake does not find some required library, an error message will be displayed. In this case press `[e]` to exit help and go to the main screen.
+3. If CMake does not find some required library, an error message will be displayed. In this
+case press <code>[e]</code> to exit help and go to the main screen.
 
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
-* <code>GURLS_ROOT</code>. Directory containing GURLS++ code.
-* <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory, you may have to manually specify their location.
-* <code>USE_BINARY_ARCHIVES</code>. If set to ON, all data structures in bGURLS are stored in binary (rather than text) files, saving storage space and time.
-* <code>BUILD_DEMO</code> and <code>BUILD_TEST</code>. These two options enable the building of the demo and test programs. You may need to enable the latter if you are interested in expanding bGURLS++. If so,  the directory for <code>BUILD_TEST</code> has to coincide with the directory that will be used to perform tests
-* <code>CMAKE_INSTALL_PREFIX</code>. This is the path where the library will be installed to.
+ * <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB, OPENBLAS</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory,
+you may have to manually specify their location.
+
 5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
 
-6. When the settings are correct, the option to 'generate' the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit.
+6. When the settings are correct, the option to ’generate’ the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit. 
 
-After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above.
+After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above. 
 
 The same procedure outlined above is used when using the GUI of CMake, e.g. under Windows or Mac.
-
 
 ==Hello World==
 ===Hello World in GURLS===
