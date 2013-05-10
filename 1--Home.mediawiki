@@ -8,5 +8,8 @@ GURLS takes advantage of some favorable properties of regularized least squares 
 GURLS is distributed under the simpliﬁed BSD license. 
 
 <a href="#wiki-User-Manual">User Manual</a>
+
 <a href="#wiki-Getting-Started">Getting Started</a>
+
+<a href="#wiki-Available-methods">Available methods</a>
 
