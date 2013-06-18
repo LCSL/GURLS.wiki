@@ -148,11 +148,14 @@ and where the sequence of instructionsis defined
 with the desired task pipeline and instructions sequence. For example, for the case 
 <a href="#wiki-Gaussian_kernel_classifier,hold-out_cv">Gaussian kernel classifier,_hold-out cv</a>
 the code for defining the task pipeline must be
- *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf"<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest"<<"perf:macroavg";
+ *seq <<"split:ho"<<"paramsel:siglamho"<<"kernel:rbf"<<"optimizer:rlsdual";
+ *seq <<"pred:dual"<<"predkernel:traintest"<<"perf:macroavg";
 the code fragment specifying the sequence of instructions for the training process must be
- *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave << GURLS::ignore << GURLS::ignore << GURLS::ignore;
+ *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave;
+ *process1 << GURLS::ignore << GURLS::ignore << GURLS::ignore;
 and the code fragment specifying the sequence of instructions for the testing process must be
- *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load << GURLS:: computeNsave << GURLS:: computeNsave << GURLS:: computeNsave;
+ *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load;
+ *process2 << GURLS:: computeNsave << GURLS:: computeNsave << GURLS:: computeNsave;
 
 
 ==bGURLS Usage==
