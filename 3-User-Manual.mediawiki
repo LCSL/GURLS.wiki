@@ -39,15 +39,15 @@ We want to run the training on a dataset {Xtr,ytr} and the test on a different d
 
  name = 'ExampleExperiment';
  opt = defopt(name);
- opt.seq = {'paramsel:loocvprimal','rls:primal','pred:primal','perf:precrec','perf:macroavg'};
- opt.process{1} = [2,2,0,0,0];
- opt.process{2} = [3,3,2,2,2];
+ opt.seq = {'paramsel:loocvprimal','rls:primal','pred:primal','perf:macroavg'};
+ opt.process{1} = [2,2,0,0];
+ opt.process{2} = [3,3,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
 The meaning of the above code fragment is the following: 
-* For the training data: calculate the regularization parameter &lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
-* For the test data set, load the used &lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two aforementioned performance measures and save them.
+* For the training data: calculate the regularization parameter lambda, minimizing classification accuracy via Leave-One-Out cross-validation and save the result, solve RLS for a linear classifier in the primal space and save the solution. Ignore the rest.
+* For the test data set, load the used lambda (this is important if you want to save this value for further reference), load the classifier. Predict the output on the test-set and save it. Evaluate the two performance measures 'macroavg' and save it.
 Note that the field <code>opt.name</code> is implicitly specified by the <code>defopt</code> function which assigns to it its only input argument.
 Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly assigned. 
 
@@ -56,9 +56,9 @@ Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly a
  opt = defopt(name);
  [Xtr] = norm_zscore(Xtr, ytr, opt); 
  [Xte] = norm_testzscore(Xte, yte, opt); 
- opt.seq = {'split:ho','paramsel:hoprimal','rls:primal','pred:primal','perf:macroavg','perf:precrec'};
- opt.process{1} = [2,2,2,0,0,0];
- opt.process{2} = [3,3,3,2,2,2];
+ opt.seq = {'split:ho','paramsel:hoprimal','rls:primal','pred:primal','perf:macroavg'};
+ opt.process{1} = [2,2,2,0,0];
+ opt.process{2} = [3,3,3,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 Here the training set is ﬁrst normalized and the column-wise means and covariances are saved to ﬁle. Then the test data are normalized according to the stats computed with the training set.
@@ -66,9 +66,9 @@ Here the training set is ﬁrst normalized and the column-wise means and covaria
 ===Linear classifier, dual case, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
- opt.seq = {'kernel:linear', 'paramsel:loocvdual', 'rls:dual', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
- opt.process{1} = [2,2,2,0,0,0];
- opt.process{2} = [3,3,3,2,2,2];
+ opt.seq = {'kernel:linear', 'paramsel:loocvdual', 'rls:dual', 'pred:dual', 'perf:macroavg'};
+ opt.process{1} = [2,2,2,0,0];
+ opt.process{2} = [3,3,3,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
@@ -90,9 +90,9 @@ code can be used for multiple output regression.
 ===Gaussian Kernel classifier, leave one out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
- opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
- opt.process{1} = [2,2,2,0,0,0,0];
- opt.process{2} = [3,3,3,2,2,2,2];
+ opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg'};
+ opt.process{1} = [2,2,2,0,0,0];
+ opt.process{2} = [3,3,3,2,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
@@ -101,9 +101,9 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
 ===Gaussian kernel classifier, hold-out cv===
  name = 'ExampleExperiment';
  opt = defopt(name);
- opt.seq = {'split:ho','paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg', 'perf:precrec'};
- opt.process{1} = [2,2,2,2,0,0,0,0];
- opt.process{2} = [3,3,3,3,2,2,2,2];
+ opt.seq = {'split:ho','paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg'};
+ opt.process{1} = [2,2,2,2,0,0,0];
+ opt.process{2} = [3,3,3,3,2,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
