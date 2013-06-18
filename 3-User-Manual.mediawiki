@@ -138,30 +138,21 @@ described in the Section <a href="#wiki-Linear_classifier,_primal_case,_leave_on
 
 In order to obtain other pipelines, you simply have to change the code fragment where the pipeline is defined
 pipeline
- *seq << "paramsel:loocvprimal" << "optimizer:rlsprimal";
- *seq<< "pred:primal" << "perf:macroavg" << "perf:precrec";
+ *seq << "paramsel:loocvprimal" << "optimizer:rlsprimal" << "pred:primal" << "perf:macroavg" << "perf:precrec";
 and where the sequence of instructionsis defined
- *process1 << GURLS::computeNsave << GURLS::computeNsave;
- *process1 << GURLS::ignore << GURLS::ignore << GURLS::ignore;
+ *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::ignore << GURLS::ignore << GURLS::ignore;
  process->addOpt("one", process1);
 
- *process2 << GURLS::load << GURLS::load << GURLS::computeNsave;
- *process2 << GURLS::computeNsave << GURLS::computeNsave;
+ *process2 << GURLS::load << GURLS::load << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave;
  process->addOpt("two", process2);
 with the desired task pipeline and instructions sequence. For example, for the case 
 <a href="#wiki-Gaussian_kernel_classifier,hold-out_cv">Gaussian kernel classifier,_hold-out cv</a>
 the code for defining the task pipeline must be
- *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf";
- *seq<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest";
- *seq <<"perf:macroavg";
+ *seq << "split:ho"<<"paramsel:siglamho" <<"kernel:rbf"<< "optimizer:rlsdual" << "pred:dual" << "predkernel:traintest"<<"perf:macroavg";
 the code fragment specifying the sequence of instructions for the training process must be
- *process1 << GURLS::computeNsave << GURLS::computeNsave;
- *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::ignore;
- *process1 << GURLS::ignore << GURLS::ignore;
+ *process1 << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave << GURLS::computeNsave << GURLS::ignore << GURLS::ignore << GURLS::ignore;
 and the code fragment specifying the sequence of instructions for the testing process must be
- *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load;
- *process2 << GURLS:: computeNsave << GURLS:: computeNsave;
- *process2 << GURLS:: computeNsave;
+ *process2 << GURLS::load << GURLS::load << GURLS::load << GURLS::load << GURLS:: computeNsave << GURLS:: computeNsave << GURLS:: computeNsave;
 
 
 ==bGURLS Usage==
