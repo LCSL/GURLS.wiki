@@ -102,14 +102,13 @@ Using the command-line interface you will be presented with a textual menu, wher
 * <code>GURLS_BUILD_BGURLSPP (ON)</code>: Build bGURLS++. If set to ON CMake also evaluates the variables
 ** <code>BGURLSPP_BUILD_DEMO (OFF)</code>: Enable the building of the BGURLS++demo programs;
 ** <code>BGURLSPP_BUILD_DOC (OFF)</code>: Enable the building of the BGURLS++documentation using doxygen;
-* <code>GURLS_USE_BINARY_ARCHIVES (ON)</code>: If set to ON, all data structures are stored in binary (rather than text) files, saving storage space and time;
+* <code>GURLS_USE_BINARY_ARCHIVES (ON)</code>: If set to <code>ON</code>, all data structures are stored in binary (rather than text) files, saving storage space and time;
 * <code>GURLS_USE_EXTERNALS (ON)</code>: Enable automatic building of external dependencies. If set to ON CMake also evaluates the variables
 ** <code>GURLS_USE_EXTERNAL_BLAS_LAPACK (ON)</code>: Enable automatic building of blas and lapack, using OpenBLAS (LINUX-ONLY). If set to OFF you typically need to specify only the variable BOOST_INCLUDE_DIR;
 ** <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost;
-** <code>GURLS_USE_EXTERNAL_HDF5 (OFF)</code>: Enable automatic building of libHDF5
-and its dependencies(MPICH and zlib). Used only if <code>GURLS_BUILD_BGURLSPP</code> is set to ON.
-For each variable which is set to OFF, you must specify the path to the corresponding library. 
-If GURLS_USE_EXTERNALS is set to OFF you have to manually specify the path to all of the above libraries. 
+** <code>GURLS_USE_EXTERNAL_HDF5 (OFF)</code>: Enable automatic building of libHDF5 and its dependencies(MPICH and zlib). Used only if <code>GURLS_BUILD_BGURLSPP</code> is set to <code>ON</code>.
+For each variable which is set to <code>OFF</code>, you must specify the path to the corresponding library. 
+If GURLS_USE_EXTERNALS is set to <code>OFF</code> you have to manually specify the path to all of the above libraries. 
 
 3. If CMake does not find some required library, an error message will be displayed. 
 
