@@ -77,15 +77,11 @@ Below we describe how to build and install GURLS++ on Windows with Visual Studio
 
 # Install the CMake build system downloading the installer from http://cmake.org/cmake/resources/software.html.
 
-# Install your favourite Blas/Lapack implementation. 
-Under Windows AMD’s ACML is probably the easiest choice, since they provide the library binaries for free.
+# Install your favourite Blas/Lapack implementation. Under Windows AMD’s ACML is probably the easiest choice, since they provide the library binaries for free.
 
 # Create a build directory (e.g. $GURLSROOT/build).
 
-# Run the CMake GUI. You will have to set the source directory to $GURLSROOT directory, and the build directory to the directory created at the previous step. After pressing the configure button, you will have to chose the generator for the project  (e.g. Visual Studio 10). On Windows 7 you may encounter the error message "error in conﬁguration process", check that the you have writing rights to the path specified in the 
-variable <code>CMAKE_INSTALL_PREFIX</code>. If this is not the case, change such a variable to a 
-folder to which you have writing rights. Now you have to set the values of some variables used for
-building and installing the libraries according to your preferences. See the section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values. After having configured the build options, press the generate button to create the solution file.
+# Run the CMake GUI. You will have to set the source directory to $GURLSROOT directory, and the build directory to the directory created at the previous step. After pressing the configure button, you will have to chose the generator for the project  (e.g. Visual Studio 10). On Windows 7 you may encounter the error message "error in conﬁguration process", check that the you have writing rights to the path specified in the variable <code>CMAKE_INSTALL_PREFIX</code>. If this is not the case, change such a variable to a folder to which you have writing rights. Now you have to set the values of some variables used for building and installing the libraries according to your preferences. See the section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> below for more information on these variables and how to set them to appropriate values. After having configured the build options, press the generate button to create the solution file.
 
 # Open the generated solution under Visual Studio and build it.
 
