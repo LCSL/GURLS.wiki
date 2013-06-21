@@ -105,8 +105,8 @@ Using the command-line interface you will be presented with a textual menu, wher
 * <code>GURLS_USE_BINARY_ARCHIVES (ON)</code>: If set to <code>ON</code>, all data structures are stored in binary (rather than text) files, saving storage space and time;
 * <code>GURLS_USE_EXTERNALS (ON)</code>: Enable automatic building of external dependencies. 
 ::If set to <code>ON</code> CMake also evaluates the variables
-::: - <code>GURLS_USE_EXTERNAL_BLAS_LAPACK (ON)</code>: Enable automatic building of blas and lapack, using OpenBLAS (LINUX-ONLY). If set to <code>OFF</code> you typically need to specify only the variable BOOST_INCLUDE_DIR;
-::: - <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost;
+::: - <code>GURLS_USE_EXTERNAL_BLAS_LAPACK (ON)</code>: Enable automatic building of blas and lapack, using OpenBLAS (LINUX-ONLY).
+::: - <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost. If set to <code>OFF</code> you typically need to specify only the variable BOOST_INCLUDE_DIR;
 ::: - <code>GURLS_USE_EXTERNAL_HDF5 (OFF)</code>: Enable automatic building of libHDF5 and its dependencies(MPICH and zlib). Used only if <code>GURLS_BUILD_BGURLSPP</code> is set to <code>ON</code>.
 :::For each variable which is set to <code>OFF</code>, you must specify the path to the corresponding library. 
 ::If <code>GURLS_USE_EXTERNALS</code> is set to <code>OFF</code> you have to manually specify the path to all of the above libraries. 
@@ -114,12 +114,12 @@ Using the command-line interface you will be presented with a textual menu, wher
 3. If CMake does not find some required library, an error message will be displayed. 
 
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
- * <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB, OPENBLAS</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory,
+* <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB, OPENBLAS</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory,
 you may have to manually specify their location.
 
-5. Once all variables have been set, press <code>[c]</code> again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
+5. Once all variables have been set, press 'configure' again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
 
-6. When the settings are correct, the option to ’generate’ the files required for the actual build will appear. Press <code>[g]</code>. CMake will generate the files and exit. 
+6. When the settings are correct, the option to ’generate’ the files required for the actual build will appear. Press 'generate'. CMake will generate the files and exit. 
 
 After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above. 
 
