@@ -31,9 +31,9 @@ GURLS++ depends on several external libraries:
 
 *A Blas/Lapack implementation. Currently we support:
 ** [http://math-atlas.sourceforge.net ATLAS];
-** [http://developer.amd.com/libraries/acml AMD’s ACML];
+** [http://developer.amd.com/amd-license-agreement/?f=acml5.3.1-win64.exe AMD’s ACML];
 ** [http://software.intel.com/en-us/articles/intel-mkl Intel’s MKL];
-** [http://www.netlib.org/blas and http://www.netlib.org/lapack/ Netlib’s reference implementation];
+** Netlib’s reference implementation: [http://www.netlib.org/blas] and [http://www.netlib.org/lapack/] ;
 ** [http://xianyi.github.io/OpenBLAS/ OpenBLAS] (Currently only under Linux);
  
 * Boost’s (v1.46.0 or higher) libraries serialization, date_time, filesystem, unit_test_framework, system, signals.
