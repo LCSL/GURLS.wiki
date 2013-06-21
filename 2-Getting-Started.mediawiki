@@ -114,6 +114,7 @@ Using the command-line interface you will be presented with a textual menu, wher
 3. If CMake does not find some required library, an error message will be displayed. 
 
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
+
 * <code>BLAS_LAPACK_IMPLEMENTATION</code>. Allows user to specify an implementation of the Blas/Lapack routines. Available choices are: <code>ACML, ATLAS, MKL, NETLIB, OPENBLAS</code> (under linux). Depending on the choice you make, CMake will try to find the libraries in standard locations in the system. Normally this process should run fine, however, in case the libraries have been installed in some non-standard directory,
 you may have to manually specify their location.
 
