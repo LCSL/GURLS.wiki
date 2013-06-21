@@ -20,9 +20,9 @@ both academic and commercial use. If you are going to use GURLS in your scientif
 
 
 
-<a href="#wiki-User-Manual">User Manual</a>
+<a href="#wiki-User_Manual">User Manual</a>
 
-<a href="#wiki-Getting-Started">Getting Started</a>
+<a href="#wiki-Getting_Started">Getting Started</a>
 
-<a href="#wiki-Available-methods">Available methods</a>
+<a href="#wiki-Available_methods">Available methods</a>
 
