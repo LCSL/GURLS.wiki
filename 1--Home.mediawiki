@@ -19,10 +19,16 @@ both academic and commercial use. If you are going to use GURLS in your scientif
 Download the source from the Git repository http://github.com/CBCL/GURLS
 
 =Installation instructions=
-Go to page [[2-Getting-Started#wiki-Installation|Installation]]
+For GURLS installation instruction go to page [[2-Getting-Started#wiki-Installing_GURLS|Installing GURLS]]
+For bGURLS installation instruction go to page [[2-Getting-Started#wiki-Installing_bGURLS|Installing bGURLS]]
+For GURSL++ and bGURLS++ installation instruction go to page [[2-Getting-Started#wiki-Installing_GURLSbGURLS|Installing GURSL++/bGURLS++]]
 
 =User Manual=
-For learning how to use GURLS go to page [[3-User-Manual| User Manual]]
+To learn about GURLS design go to page [[3-User-Manual#wiki-Design| GURLS Design]]
+For learning how to use GURLS go to page [[3-User-Manual#wiki-GURLS_Usage| GURLS Usage]]
+For learning how to use GURLS++ go to page [[3-User-Manual#wiki-GURLS_Usage_2| GURLS++ Usage]]
+For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage| bGURLS Usage]]
+A comprehensive user manual is [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here].
 
 =Available Methods=
 For a list of the available methods go to page [[4-Available-Methods|Available methods]]
