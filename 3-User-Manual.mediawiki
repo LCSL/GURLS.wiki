@@ -51,7 +51,7 @@ The meaning of the above code fragment is the following:
 Note that the field <code>opt.name</code> is implicitly specified by the <code>defopt</code> function which assigns to it its only input argument.
 Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly assigned. 
 
-===Normalized data, linear classifier, primal case, hold-out cv===
+====Normalized data, linear classifier, primal case, hold-out cv====
  name = 'ExampleExperiment';
  opt = defopt(name);
  [Xtr] = norm_zscore(Xtr, ytr, opt); 
@@ -63,7 +63,7 @@ Fields <code>opt.seq</code> and <code>opt.process</code> have to be explicitly a
  gurls (Xte, yte, opt,2)
 Here the training set is ﬁrst normalized and the column-wise means and covariances are saved to ﬁle. Then the test data are normalized according to the stats computed with the training set.
 
-===Linear classifier, dual case, leave one out cv===
+====Linear classifier, dual case, leave one out cv====
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'kernel:linear', 'paramsel:loocvdual', 'rls:dual', 'pred:dual', 'perf:macroavg'};
@@ -72,7 +72,7 @@ Here the training set is ﬁrst normalized and the column-wise means and covaria
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-===Linear regression, primal case, hold-out cv===
+====Linear regression, primal case, hold-out cv====
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’paramsel:hoprimal’,’rls:primal’,’pred:primal’,’perf:rmse’}; 
@@ -87,7 +87,7 @@ i.e. root mean square error, whereas in the ﬁrst example opt.hoperf is set to 
 @perf_macroavg which evaluates the average classiﬁcation accuracy per class. The same 
 code can be used for multiple output regression. 
 
-===Gaussian Kernel classifier, leave one out cv===
+====Gaussian Kernel classifier, leave one out cv====
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'paramsel:siglam', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg'};
@@ -98,7 +98,7 @@ code can be used for multiple output regression.
 Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
 category <code>paramsel</code>. Once the value for kernel parameter σ has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
 
-===Gaussian kernel classifier, hold-out cv===
+====Gaussian kernel classifier, hold-out cv====
  name = 'ExampleExperiment';
  opt = defopt(name);
  opt.seq = {'split:ho','paramsel:siglamho', 'kernel:rbf', 'rls:dual', 'predkernel:traintest', 'pred:dual', 'perf:macroavg'};
@@ -107,7 +107,7 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
 
-===Linear classifier via stocastic gradient descent===
+====Linear classifier via stocastic gradient descent====
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’paramsel:calibratesgd’,’rls:pegasos’,’pred:primal’,’perf:macroavg’}; 
@@ -118,7 +118,7 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
 Here the optimization is carried out using a stochastic gradient descent algorithm, namely 
 Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
 
-===Random features RLS classifier, hold-out cv===
+====Random features RLS classifier, hold-out cv====
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
  opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeats', ’pred:randfeats', 'perf:macroavg'} 
