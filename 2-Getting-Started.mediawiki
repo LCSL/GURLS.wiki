@@ -111,7 +111,7 @@ A similar process shall be followed when using the command-line interface.
 :::For each variable which is set to <code>OFF</code>, you must specify the path to the corresponding library. 
 ::If <code>GURLS_USE_EXTERNALS</code> is set to <code>OFF</code> you have to manually specify the path to all of the above libraries. 
 
-3. If CMake does not find some required library, an error message will be displayed. 
+3. If CMake does not find some required library, an error message will be displayed. Change the path to required library and press 'configure' again.  
 
 4. In the main screen you may change a number of variables. Most of them can be left unchanged, but some must be set to appropriate values. The following are the variables whose values should be checked:
 
@@ -119,7 +119,7 @@ A similar process shall be followed when using the command-line interface.
 
 5. Once all variables have been set, press 'configure' again, and CMake will check the settings. As in step (3), if something is wrong an error message will be displayed and you will have to go back to the main screen to tweak the configuration.
 
-6. When the settings are correct, the option to ’generate’ the files required for the actual build will appear. Press 'generate'. CMake will generate the files and exit. 
+6. When the settings are correct, the option ’generate’ will appear. Press 'generate'. CMake will generate the files and exit. 
 
 After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above. 
 
