@@ -22,7 +22,8 @@ Run savepath if you want the installation to be permanent.
 
 ===Installing GURLS++/bGURLS++===
 
-GURLS++ and BGURLS++ are part of the same project, called gurls. Users may choose what libraries will be built during project configuration (See section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> for details).
+GURLS++ and BGURLS++ are part of the same project, called gurls. 
+Users may choose what libraries will be built during project configuration (See section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> for details).
 In the following we assume that the directory where "gurls++" and "bgurls++" directories reside is named GURLSROOT.
 
 ====Dependencies====
@@ -30,8 +31,8 @@ In the following we assume that the directory where "gurls++" and "bgurls++" dir
 GURLS++ depends on several external libraries:
 
 *A Blas/Lapack implementation. Currently we support:
+** AMD’s [http://developer.amd.com/amd-license-agreement/?f=acml5.3.1-win64.exe ACML] (only for 64 bits);
 ** [http://math-atlas.sourceforge.net ATLAS];
-** [http://developer.amd.com/amd-license-agreement/?f=acml5.3.1-win64.exe AMD’s ACML];
 ** [http://software.intel.com/en-us/articles/intel-mkl Intel’s MKL];
 ** Netlib’s reference implementation: [http://www.netlib.org/blas] and [http://www.netlib.org/lapack/] ;
 ** [http://xianyi.github.io/OpenBLAS/ OpenBLAS] (Currently only under Linux);
