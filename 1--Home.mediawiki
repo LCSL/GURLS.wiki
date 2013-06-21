@@ -1,5 +1,3 @@
-GURLS is a Least Squares-Based Library for State-of-the-Art Supervised Learning
-
 ==Description==
 
 GURLS – which stands for Grand Uniﬁed Regularized Least Squares – is a software library for regression and (multiclass) classiﬁcation based on the Regularized Least Squares (RLS) loss function. 
