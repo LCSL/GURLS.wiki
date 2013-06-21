@@ -23,11 +23,15 @@ For GURLS installation instruction go to page [[2-Getting-Started#wiki-Installin
 For bGURLS installation instruction go to page [[2-Getting-Started#wiki-Installing_bGURLS|Installing bGURLS]]
 For GURSL++ and bGURLS++ installation instruction go to page [[2-Getting-Started#wiki-Installing_GURLSbGURLS|Installing GURSL++/bGURLS++]]
 
-=User Manual=
-To learn about GURLS design go to page [[3-User-Manual#wiki-Design| GURLS Design]]
-For learning how to use GURLS go to page [[3-User-Manual#wiki-GURLS_Usage| GURLS Usage]]
-For learning how to use GURLS++ go to page [[3-User-Manual#wiki-GURLS_Usage_2| GURLS++ Usage]]
-For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage| bGURLS Usage]]
+=Usage=
+To learn about GURLS design go to page [[3-User-Manual#wiki-Design| GURLS Design]].
+
+For learning how to use GURLS go to page [[3-User-Manual#wiki-GURLS_Usage| GURLS Usage]].
+
+For learning how to use GURLS++ go to page [[3-User-Manual#wiki-GURLS_Usage_2| GURLS++ Usage]].
+
+For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage| bGURLS Usage]].
+
 A comprehensive user manual is [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here].
 
 =Available Methods=
