@@ -22,9 +22,7 @@ Run savepath if you want the installation to be permanent.
 
 ===Installing GURLS++/bGURLS++===
 
-You can download the precompiled binaries [https://github.com/CBCL/GURLS/tree/master/precompiled-binaries here] and skip to the 
-<a href="#wiki-Hello_World">next section</a> 
-, however such a version may be not optimized for your machine. 
+You can download the precompiled binaries [https://github.com/CBCL/GURLS/tree/master/precompiled-binaries here] and skip to the <a href="#wiki-Hello_World">next section</a>, however such a version may be not optimized for your machine. 
 
 Conversely, if you want a version of GURLS++ and BGURLS++ optimized for your machine, follow the step described in the rest of the section.
 
