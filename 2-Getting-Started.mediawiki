@@ -106,7 +106,7 @@ Using the command-line interface you will be presented with a textual menu, wher
 * <code>GURLS_USE_EXTERNALS (ON)</code>: Enable automatic building of external dependencies. 
 ::If set to <code>ON</code> CMake also evaluates the variables
 ::: - <code>GURLS_USE_EXTERNAL_BLAS_LAPACK (ON)</code>: Enable automatic building of blas and lapack, using OpenBLAS (LINUX-ONLY).
-::: - <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost. If set to <code>OFF</code> you typically need to specify only the variable BOOST_INCLUDE_DIR;
+::: - <code>GURLS_USE_EXTERNAL_BOOST (ON)</code>: Enable automatic building of boost. If set to <code>OFF</code> you typically need to press 'advanced' and a set of variables will appear related to BOOST. You have to specify only the variable BOOST_INCLUDE_DIR;
 ::: - <code>GURLS_USE_EXTERNAL_HDF5 (OFF)</code>: Enable automatic building of libHDF5 and its dependencies(MPICH and zlib). Used only if <code>GURLS_BUILD_BGURLSPP</code> is set to <code>ON</code>.
 :::For each variable which is set to <code>OFF</code>, you must specify the path to the corresponding library. 
 ::If <code>GURLS_USE_EXTERNALS</code> is set to <code>OFF</code> you have to manually specify the path to all of the above libraries. 
