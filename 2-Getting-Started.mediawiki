@@ -22,6 +22,12 @@ Run savepath if you want the installation to be permanent.
 
 ===Installing GURLS++/bGURLS++===
 
+You can download the precompiled binaries [https://github.com/CBCL/GURLS/tree/master/precompiled-binaries here] and skip to the 
+<a href="#wiki-Hello_World">next section</a> 
+, however such a version may be not optimized for your machine. 
+
+Conversely, if you want a version of GURLS++ and BGURLS++ optimized for your machine, follow the step described in the rest of the section.
+
 GURLS++ and BGURLS++ are part of the same project, called gurls. 
 Users may choose what libraries will be built during project configuration (See section <a href="#wiki-Configuring_GURLSbGURLS">Configuring GURLS++/bGURLS++</a> for details).
 In the following we assume that the directory where "gurls++" and "bgurls++" directories reside is named GURLSROOT.
@@ -78,7 +84,7 @@ Below we describe how to build and install GURLS++ on Windows with Visual Studio
 
 # Install the CMake build system downloading the installer from http://cmake.org/cmake/resources/software.html.
 
-# Install your favourite Blas/Lapack implementation. Under Windows AMD’s ACML is probably the easiest choice, since they provide the library binaries for free.
+# Install your favourite Blas/Lapack implementation. Under Windows AMD’s [http://developer.amd.com/amd-license-agreement/?f=acml5.3.1-win64.exe ACML] is probably the easiest choice, since they provide the library binaries for free, however it supports only compilers with 64 bits.
 
 # Create a build directory (e.g. $GURLSROOT/build).
 
