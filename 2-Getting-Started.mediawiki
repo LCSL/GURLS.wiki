@@ -90,10 +90,10 @@ Below we describe how to build and install GURLS++ on Windows with Visual Studio
 ====Configuring GURLS++/bGURLS++====
 
 The configuration step is carried out using CMake.
-Using the command-line interface you will be presented with a textual menu, where you can change the values of some variables and configure the building settings accordingly.
+In the following we describe the configuration process using the GUI of CMake, e.g. under Windows or Mac.
+A similar process shall be followed when using the command-line interface.
 
-# At the beginning no variable is set, and a message <code>EMPTY CACHE</code> is shown.
-# Press 'configure', and CMake will try to determine the correct values for all variables. After the first configuration the following variables should be checked:
+# Press 'configure', and CMake will try to determine the correct values for all variables. After the first configuration a list of variables is displayed. The following variables should be checked:
 
 * <code>CMAKE_INSTALL_PREFIX</code> The path where the library will be installed to;
 * <code>GURLS_BUILD_GURLSPP (ON)</code>: Build GURLS++.If set to ON CMake also evaluates the variables
@@ -122,8 +122,6 @@ Using the command-line interface you will be presented with a textual menu, wher
 6. When the settings are correct, the option to ’generate’ the files required for the actual build will appear. Press 'generate'. CMake will generate the files and exit. 
 
 After the build files (e.g. the Makefile under Linux) have been generated, you can proceed as explained above. 
-
-The same procedure outlined above is used when using the GUI of CMake, e.g. under Windows or Mac.
 
 ==Hello World==
 ===Hello World in GURLS===
