@@ -24,8 +24,16 @@ For bGURLS installation instruction go to page [[2-Getting-Started#wiki-Installi
 For GURSL++ and bGURLS++ installation instruction go to page [[2-Getting-Started#wiki-Installing_GURLSbGURLS|Installing GURSL++/bGURLS++]]
 
 =Usage=
+==Design==
 To learn about GURLS design go to page [[3-User-Manual#wiki-Design| GURLS Design]].
 
+==Hello World==
+For GURLS helloworld go to page [[2-Getting-Started#wiki-Hello_World_in_GURLS| Hello World in GURLS]].
+
+For GURLS++ helloworld go to page [[2-Getting-Started#wiki-Hello_World_in_GURLS-2| Hello World in GURLS++]]
+
+
+==User Manuals==
 For learning how to use GURLS go to page [[3-User-Manual#wiki-GURLS_Usage| GURLS Usage]].
 
 For learning how to use GURLS++ go to page [[3-User-Manual#wiki-GURLS_Usage_2| GURLS++ Usage]].
@@ -34,6 +42,6 @@ For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage| bGU
 
 A comprehensive user manual is [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here].
 
-=Available Methods=
+==Available Methods==
 For a list of the available methods go to page [[4-Available-Methods|Available methods]]
 
