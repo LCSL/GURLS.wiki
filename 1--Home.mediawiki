@@ -7,6 +7,8 @@ GURLS takes advantage of some favorable properties of regularized least squares 
 The library comprises four main modules. GURLS and bGURLS – both implemented in Matlab – are aimed at solving learning problems with small/medium and large-scale datasets respectively. GURLS++ and bGURLS++ are their C++ counterparts. 
 Due to programming language constraints, there are some differences between BGURLS and BGURLS++. In Figure 1 we depicted the different scenarios where the different packages can be applied and show how the two modules are able to deal with big learning scenarios by means of parallel or serial computing.
 
+[[https://github.com/CBCL/GURLS/raw/master/images/GURLS-scenarios.png|center|frame|alt=Gurls Scenarios]] 
+
 GURLS is distributed under the simpliﬁed BSD license. 
 
 GURLS reference paper is:
