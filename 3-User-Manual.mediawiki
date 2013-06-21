@@ -31,10 +31,10 @@ The gurls command executes an ordered sequence of tasks, the 'pipeline', specifi
   {'<CATEGORY1>:<TASK1>';'<CATEGORY2>:<TASK2>';...}
 These tasks can be combined in order to build different train-test pipelines.
 The most popular learning pipelines are outlined in the following.
-==Examples==
+===Examples===
 
 
-===Linear classifier, primal case, leave one out cv===
+====Linear classifier, primal case, leave one out cv====
 We want to run the training on a dataset {Xtr,ytr} and the test on a different dataset {Xte,yte}. We are interested in the precision-recall performance measure as well as the average classification accuracy. In order to train a linear classifier using a leave one out cross-validation approach, we just need the following lines of code: 
 
  name = 'ExampleExperiment';
