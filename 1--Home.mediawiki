@@ -24,5 +24,5 @@ both academic and commercial use. If you are going to use GURLS in your scientif
 
 <a href="#wiki-Getting_Started">Getting Started</a>
 
-<a href="#wiki-Available_methods">Available methods</a>
+<a href="#wiki-Available_Methods">Available methods</a>
 
