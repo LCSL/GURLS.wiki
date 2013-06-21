@@ -1,5 +1,3 @@
-GURLS is the Grand Unified Regularized Least Squares.
-
 =User Manual=
 
 A comprehensive user manual is [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here]. This page contains a few examples for basic learning pipelines and is a great place to start.
