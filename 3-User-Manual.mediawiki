@@ -10,7 +10,7 @@ GURLS (GURLS++) basically consists of a set of tasks, each one belonging to a pr
 ==GURLS Usage==
 The '''gurls''' command accepts exaclty four arguments:
 * The NxD input data matrix (N is the number of samples, D is the number of variables).
-* The NxT labels vector (T is the number of outputs. For (multi-class) classification, labels +1 and -1 must be in the One-Vs-All format)..
+* The NxT output labels matrix (T is the number of outputs. For (multi-class) classification, labels +1 and -1 must be in the One-Vs-All format)..
 * An options' structure.
 * A job-id number.
 
@@ -31,7 +31,7 @@ The gurls command executes an ordered sequence of tasks, the 'pipeline', specifi
   {'<CATEGORY1>:<TASK1>';'<CATEGORY2>:<TASK2>';...}
 These tasks can be combined in order to build different train-test pipelines.
 The most popular learning pipelines are outlined in the following.
-===Examples===
+===Examples in GURLS===
 
 
 ====Linear classifier, primal case, leave one out cv====
