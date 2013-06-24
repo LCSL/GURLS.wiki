@@ -396,7 +396,7 @@ The usage of bGURLS ++ is very similar to that of GURLS++, with the following ex
 ===bGURLS++ Example+===
 Let us consider the demo <code>bigmedmo.cpp</code> in the demo subdirectory to better understand the usage of the bGURLS++ module. The data set used in the demo is the bio data set used in [Lauer and Guermeur (2011)], which is saved in the demo directory as a .zip file, ’bio_traintest_csv.zip’, containing four files:
 * ’Xtr.csv’: containing the NtrxD training data matrix, where Ntr is the number of training samples and D is the number of variables;
-* ’Ytr.csv’: containing the Ntrx1 training label vector;
+* ’Ytr.csv’: containing the Ntrx1 training label vector;
 * ’Xte.csv’: containing the NtexDd test data matrix, where Nte is the number of test samples;
 * ’Yte.csv’: containing the Ntex1 test label vector;
 
