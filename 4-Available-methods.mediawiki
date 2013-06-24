@@ -1,4 +1,4 @@
-=GURLS=
+=GURLS tasks=
 The GURLS module is composed of the following files and directories:
 * gurls.m, implementing the GURLS core
 * defopt.m, a function used to build a default options' structure
@@ -74,7 +74,7 @@ gpregr
 |maxscore, gap, boltzmangap, boltzman
 |}
 
-=GURLS++=
+=GURLS++ tasks=
 The GURLS++ module is composed of the following directories:
 * include, directory containing the headers of the GURLS++ core and tasks, and the implementation of template classes and methods
 * src, directory containing the implementation of the non template classes and methods 
@@ -130,7 +130,7 @@ The GURLS++ module is composed of the following directories:
 |ConfMaxScore, ConfGap, ConfBoltzmanGap, ConfBoltzman
 |}
 
-=bGURLS=
+=bGURLS  tasks=
 The GURLS module is composed of the following files and directories:
 * bgurls.m, implementing the bGURLS core
 * bigdefopt.m, a function used to build a default options' structure
@@ -163,7 +163,7 @@ pegasos, dprimal
 |macroavg
 |}
 
-=bGURLS++=
+=bGURLS++  tasks=
 The bGURLS++ module is composed of the following directories:
 * include, directory containing the headers of the bGURLS++ core and tasks, and the implementation of template classes and methods
 * src, directory containing the implementation of the non template classes and methods 
