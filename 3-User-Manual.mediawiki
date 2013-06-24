@@ -380,7 +380,7 @@ In order to run bGURLS on other data formats, one can simply use <code>bigdemoA<
 with a suitable fragment of code.
 The remainder of the data preparation, that is the computation and storage of the relevant matrices, can be left unchanged.
 
-==bGURLS++==
+==bGURLS++ Usage==
 
 The usage of bGURLS ++ is very similar to that of GURLS++, with the following exceptions:
 * the Gurls Core is implemented via the <code>BGURLS</code> class instead of the <code>GURLS</code> one;
