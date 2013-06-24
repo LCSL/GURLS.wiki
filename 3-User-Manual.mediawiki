@@ -389,7 +389,7 @@ The remainder of the data preparation, that is the computation and storage of th
 
 The usage of bGURLS ++ is very similar to that of GURLS++, with the following exceptions:
 * the Gurls Core is implemented via the <code>BGURLS</code> class instead of the <code>GURLS</code> one;
-* The first two inputs of <code>BGURLS</code> must be bigarrays (a data structure which allows to handle data matrices as large as a machine’s available space on hard drive instead of its RAM) rather than matrices;
+* The first two inputs of <code>BGURLS</code> must be bigarrays (a data structure which allows to handle data matrices as large as a machine’s available space on hard drive instead of its RAM) rather than matrices;
 * The options structure must be of class <code>BGurlsOptionsList</code> rather than <code>GurlsOptionsList</code>;
 * The only allowed "big" task categories for bGURLS++ are <code>bigsplit</code>, <code>bigparamsel</code>, <code>bigoptimizer</code>, <code>bigpred</code> and <code>bigperf</code>;
 
