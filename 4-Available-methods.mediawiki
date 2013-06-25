@@ -107,7 +107,7 @@ The GURLS++ module is composed of the following directories:
 |rls
 |Computes the optimizer
 |Optimizer
-|RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr
+|RLSPrimal, RLSDual, RLSAuto, RLSPegasos, RLSPrimalr, RLSDualr, RLSGPRegr, RLSPrimalRecInit, RLSPrimalRecUpdate
 |-
 |predkernel
 |Builds the train-test kernel matrix
