@@ -2,12 +2,10 @@
 GURLS – which stands for Grand Uniﬁed Regularized Least Squares – is a software library for regression and (multiclass) classiﬁcation based on the Regularized Least Squares (RLS) loss function. 
 GURLS takes advantage of some favorable properties of regularized least squares algorithm and is tailored to deal in particular with multi-category/multi-label problems. 
 The library comprises four main modules. GURLS and bGURLS – both implemented in Matlab – are aimed at solving learning problems with small/medium and large-scale datasets respectively. GURLS++ and bGURLS++ are their C++ counterparts. 
-Due to programming language constraints, there are some differences between BGURLS and BGURLS++. In the Figure below we depicted the different scenarios where the different packages can be applied and show how the two modules are able to deal with big learning scenarios by means of parallel or serial computing.
+In terms of memory, we consider to be big those data that cannot fully reside in RAM without any memory mapping techniques – such as swapping. Data that can fully reside in RAM are considered to be small/medium. Learning with small/medium data can be carried out via GURLS or GURLS++.  Learning with big data can be carried out with the dedicated modules bGURLS or bGURLS++, though limited to linear models, and provided that it is possible to store a dxd matrix in memory, where d is the number of features.
+Due to programming language constraints, there are some differences between bGURLS and bGURLS++. In the Figure below we depicted the different scenarios where the different packages can be applied and show how the two modules are able to deal with big learning scenarios by means of parallel or serial computing.
 
 [[https://github.com/CBCL/GURLS/raw/master/images/GURLS-scenarios.png|center|frame|alt=Gurls Scenarios]] 
-
-GURLS is distributed under the simpliﬁed BSD license. 
-
 
 =License=
 GURLS is distributed under the BSD license. This means that it is free for 
