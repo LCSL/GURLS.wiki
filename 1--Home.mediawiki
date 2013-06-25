@@ -42,6 +42,4 @@ For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage_2| b
 
 A comprehensive user and developer manual can be found here [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here].
 
-==Available Methods==
-For a description of the available methods, demos and data for each package go to page [[4-Code-Description|Code-Description]]
 
