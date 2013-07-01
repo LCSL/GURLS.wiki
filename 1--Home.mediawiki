@@ -40,6 +40,7 @@ For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage| bGU
 
 For learning how to use bGURLS go to page [[3-User-Manual#wiki-bGURLS_Usage_2| bGURLS++ Usage]].
 
-A comprehensive user and developer manual can be found here [https://github.com/CBCL/GURLS/blob/master/gurls-manual.pdf here].
+A comprehensive user and developer manual can be found here 
+[https://raw.github.com/CBCL/GURLS/master/gurls-manual.pdf here].
 
 
