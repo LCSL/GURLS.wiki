@@ -121,9 +121,9 @@ Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
 ====Random features RLS classifier, hold-out cv====
  name = ’ExampleExperiment’; 
  opt = defopt(name); 
- opt.seq = {’split:ho’,’paramsel:horandfeats’,’kernel:randfeats’,’rls:randfeats', ’pred:randfeats', 'perf:macroavg'} 
- opt.process{1} = [2,2,2,2,0,0]; 
- opt.process{2} = [3,3,3,3,2,2]; 
+ opt.seq = {’split:ho’,’paramsel:horandfeats’,’rls:randfeats', ’pred:randfeats', 'perf:macroavg'} 
+ opt.process{1} = [2,2,2,0,0]; 
+ opt.process{2} = [3,3,3,2,2]; 
  gurls(Xtr, ytr, opt,1) 
  gurls(Xte, yte, opt,2) 
 Computes a classiﬁer for the primal formulation of RLS using the Random Features approach 
