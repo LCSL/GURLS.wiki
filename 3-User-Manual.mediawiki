@@ -121,7 +121,7 @@ Note that the above pipeline uses the default value for option 'subsize' (50). I
  GURLS usage error: the option subsize of the option list must be smaller than the number of training samples!! 
 Set 
  opt.subsize = subsize;
-with subsize smaller than the number of training samples to avoid errors.
+with <code>subsize</code> smaller than the number of training samples to avoid errors.
 
 ====Random features RLS classifier, hold-out cv====
  name = ’ExampleExperiment’; 
