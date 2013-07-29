@@ -116,7 +116,12 @@ category <code>paramsel</code>. Once the value for kernel parameter σ has been 
  gurls(Xtr, ytr, opt,1) 
  gurls(Xte, yte, opt,2) 
 Here the optimization is carried out using a stochastic gradient descent algorithm, namely 
-Pegasos, Shalev-Shwartz, Singer and Srebro (2007).
+Pegasos, Shalev-Shwartz, Singer and Srebro (2007). 
+Note that the above pipeline uses the default value for option 'subsize' (50). If such a value is used with data sets with less than 50 samples the following error will be displayed:
+ GURLS usage error: the option subsize of the option list must be smaller than the number of training samples!! 
+Set 
+ opt.subsize = subsize;
+with subsize smaller than the number of training samples to avoid errors.
 
 ====Random features RLS classifier, hold-out cv====
  name = ’ExampleExperiment’; 
