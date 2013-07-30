@@ -95,8 +95,8 @@ code can be used for multiple output regression.
  opt.process{2} = [3,3,3,2,2,2];
  gurls (Xtr, ytr, opt,1)
  gurls (Xte, yte, opt,2)
-Here parameter selection for gaussian kernel requires selection of both the regularization parameter &lambda and the kernel parameter &sigma, and is performed selecting the task <code>siglam</code> for the 
-category <code>paramsel</code>. Once the value for kernel parameter σ has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
+Here parameter selection for gaussian kernel requires selection of both the regularization parameter lambda and the kernel parameter sigma, and is performed selecting the task <code>siglam</code> for the 
+category <code>paramsel</code>. Once the value for kernel parameter sigma has been chosen, the gaussian kernel is built through the kernel task with option rbf. 
 
 ====Gaussian kernel classifier, hold-out cv====
  name = 'ExampleExperiment';
