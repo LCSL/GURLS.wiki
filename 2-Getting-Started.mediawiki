@@ -24,7 +24,7 @@ now we load the test data
 
 then we predict the labels for the test set and asses prediction accuracy
 
- >> [yhat,acc] = gurls_test(Xte,yte,opt);
+ >> [yhat,acc] = gurls_test(opt,Xte,yte);
 
 ==Hello World in GURLS++==
 Have a look, and run helloworld.cpp in the 'demo' subdirectory.
